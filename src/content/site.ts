@@ -211,7 +211,7 @@ export const copy: Record<Lang, Copy> = {
       toolbox: {
         label: "Toolbox",
         items: [
-          ["Agents", "Claude Code, Copilot, Codex, OpenSpec, MCP"],
+          ["Agents", "Claude, Pi, MCP, OpenSpec"],
           ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
           ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
           ["Platform", "Azure, Kubernetes, Terraform, GitOps"],
@@ -379,7 +379,7 @@ export const copy: Record<Lang, Copy> = {
       toolbox: {
         label: "Herramientas",
         items: [
-          ["Agentes", "Claude Code, Copilot, Codex, OpenSpec, MCP"],
+          ["Agentes", "Claude, Pi, MCP, OpenSpec"],
           ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
           ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
           ["Plataforma", "Azure, Kubernetes, Terraform, GitOps"],

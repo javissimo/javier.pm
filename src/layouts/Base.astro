@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { copy, links, url, type Lang } from "../content/site";
+import PostHog from "../components/PostHog.astro";
 import frauncesUrl from "../assets/fonts/fraunces-latin-opsz-normal.woff2?url";
 import sansUrl from "../assets/fonts/instrument-sans-latin-wght-normal.woff2?url";
 
@@ -59,6 +60,7 @@ const person = {
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <PostHog />
     <script is:inline>
       // Apply a remembered theme before the first paint. Without one, the page follows the system.
       try {

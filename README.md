@@ -1,7 +1,7 @@
 # javier.pm
 
-My portfolio: one page, in English (`/`) and Spanish (`/es/`). Astro, no client framework, no cookies, no analytics,
-and nothing loaded from another origin.
+My portfolio: one page, in English (`/`) and Spanish (`/es/`). Astro, no client framework, no cookies. The only
+third-party request is PostHog's cookieless analytics on the EU cloud (`src/components/PostHog.astro`).
 
 ```sh
 pnpm install
