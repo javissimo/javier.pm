@@ -27,6 +27,8 @@ export interface Project {
   eyebrow: string;
   tagline: string[];
   body: string;
+  // The same thing in the third person, for llms.txt and structured data.
+  summary: string;
   facts: [string, string][];
   link: { label: string; href: string };
   // Alternative text for the screens shown, in the order Showcase.astro places them.
@@ -42,7 +44,10 @@ interface Job {
 }
 
 interface Copy {
+  // The description is a third-person sentence: it is what search and answer engines quote.
   meta: { title: string; description: string };
+  // A slightly longer third-person paragraph, for llms.txt and structured data. Not shown on the page.
+  about: string;
   nav: { now: string; experience: string; background: string; contact: string };
   skip: string;
   themeToggle: string;
@@ -83,12 +88,14 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Software engineer, AI agents and architecture",
       description:
-        "Software engineer. Scalable .NET, Azure and Angular architectures, and the AI agent factories that build them.",
+        "Javier Peralta Muñoz is a software engineer who designs enterprise software and the AI agent factories that build it. Founder of inklan.",
     },
+    about:
+      "Javier Peralta Muñoz is a software engineer with more than ten years of experience in enterprise software architecture on .NET, Microsoft Azure and Angular. He designs agent factories: production lines where written specs go in, AI agents plan and build, and automated tests and a person decide what ships. He is the founder of inklan and the lead software engineer of Minibar360.",
     nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
     themeToggle: "Switch between light and dark",
-    otherLang: { label: "ES", name: "Versión en español", href: "/es/" },
+    otherLang: { label: "ES", name: "ES: versión en español", href: "/es/" },
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
       headline: ["Architecture for the ", "agent", " era."],
@@ -130,6 +137,7 @@ export const copy: Record<Lang, Copy> = {
             "inklan app: the group chat of a plan",
           ],
           body: "A social app for events, plans and communities. Designed and built end to end, on my own.",
+          summary: "A social app for events, plans and communities, designed and built end to end by Javier alone.",
           facts: [
             ["Team", "1 person"],
             ["Platforms", "iOS, Android, web portal"],
@@ -149,6 +157,8 @@ export const copy: Record<Lang, Copy> = {
             "Minibar360 installer app: the door sensors of each room, by floor",
           ],
           body: "Hotel guests pay for the minibar from their phone. From an empty repository to production in about two months.",
+          summary:
+            "A platform where hotel guests pay for the minibar from their phone, taken from an empty repository to production in about two months.",
           facts: [
             ["Stack", ".NET 11 microservices, Angular"],
             ["Payments", "Stripe"],
@@ -251,12 +261,14 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Ingeniero de software, agentes de IA y arquitectura",
       description:
-        "Ingeniero de software. Arquitecturas escalables en .NET, Azure y Angular, y las fábricas de agentes de IA que las construyen.",
+        "Javier Peralta Muñoz es un ingeniero de software que diseña software empresarial y las fábricas de agentes de IA que lo construyen. Fundador de inklan.",
     },
+    about:
+      "Javier Peralta Muñoz es un ingeniero de software con más de diez años de experiencia en arquitectura de software empresarial sobre .NET, Microsoft Azure y Angular. Diseña fábricas de agentes: líneas de producción en las que entran especificaciones escritas, los agentes de IA planifican y construyen, y las pruebas automáticas y una persona deciden qué se entrega. Es el fundador de inklan y el ingeniero de software principal de Minibar360.",
     nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
-    otherLang: { label: "EN", name: "English version", href: "/" },
+    otherLang: { label: "EN", name: "EN: English version", href: "/" },
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
       headline: ["Arquitectura para la era de los ", "agentes", "."],
@@ -298,6 +310,7 @@ export const copy: Record<Lang, Copy> = {
             "App de inklan: el chat de grupo de un plan",
           ],
           body: "Una app social de eventos, planes y comunidades. Diseñada y construida de punta a punta, por mi cuenta.",
+          summary: "Una app social de eventos, planes y comunidades, diseñada y construida de punta a punta por Javier en solitario.",
           facts: [
             ["Equipo", "1 persona"],
             ["Plataformas", "iOS, Android, portal web"],
@@ -317,6 +330,8 @@ export const copy: Record<Lang, Copy> = {
             "App de instalación de Minibar360: los sensores de puerta de cada habitación, por planta",
           ],
           body: "Los huéspedes pagan el minibar desde el móvil. De un repositorio vacío a producción en unos dos meses.",
+          summary:
+            "Una plataforma con la que los huéspedes de un hotel pagan el minibar desde el móvil, llevada de un repositorio vacío a producción en unos dos meses.",
           facts: [
             ["Stack", "Microservicios en .NET 11, Angular"],
             ["Pagos", "Stripe"],

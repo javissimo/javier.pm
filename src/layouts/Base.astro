@@ -22,15 +22,67 @@ const spanish = new URL(url("/es/"), site).href;
 const canonical = lang === "es" ? spanish : english;
 const ogImage = new URL(url("/og.png"), site).href;
 
-const person = {
+const personId = `${english}#person`;
+const occupation = lang === "es" ? "Ingeniero de software" : "Software engineer";
+
+// One graph: the site, this page as a profile page, the person it is about, and what he is building.
+const graph = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Javier Peralta Muñoz",
-  url: english,
-  jobTitle: lang === "es" ? "Ingeniero de software" : "Software engineer",
-  description,
-  knowsLanguage: ["es", "en", "pt"],
-  sameAs: [links.linkedin, links.github],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${english}#website`,
+      url: english,
+      name: "Javier Peralta Muñoz",
+      inLanguage: ["en", "es"],
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${canonical}#page`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: lang,
+      isPartOf: { "@id": `${english}#website` },
+      mainEntity: { "@id": personId },
+      dateModified: new Date().toISOString().slice(0, 10),
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Javier Peralta Muñoz",
+      alternateName: "Javier Peralta",
+      givenName: "Javier",
+      familyName: "Peralta Muñoz",
+      url: english,
+      jobTitle: occupation,
+      description: t.about,
+      knowsAbout: [
+        "AI agents",
+        "Agent factories",
+        "Software architecture",
+        "Enterprise software",
+        ".NET",
+        "Microsoft Azure",
+        "Angular",
+        "Kubernetes",
+      ],
+      knowsLanguage: ["es", "en", "pt"],
+      hasOccupation: { "@type": "Occupation", name: occupation },
+      alumniOf: t.background.education.items.map((item) => ({
+        "@type": "CollegeOrUniversity",
+        name: item.place.split(" · ")[0],
+      })),
+      worksFor: t.now.projects.map((project) => ({
+        "@type": "Organization",
+        name: project.name,
+        url: project.link.href,
+        description: project.summary,
+      })),
+      sameAs: [links.linkedin, links.github],
+    },
+  ],
 };
 ---
 
@@ -41,6 +93,7 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Javier Peralta Muñoz" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={english} />
@@ -52,14 +105,25 @@ const person = {
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Javier Peralta Muñoz" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Architecture for the agent era. Javier Peralta Muñoz, software engineer." />
     <meta property="og:locale" content={lang === "es" ? "es_ES" : "en_GB"} />
+    <meta property="og:locale:alternate" content={lang === "es" ? "en_GB" : "es_ES"} />
+    <meta property="profile:first_name" content="Javier" />
+    <meta property="profile:last_name" content="Peralta Muñoz" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="sitemap" href={url("/sitemap.xml")} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <PostHog />
     <script is:inline>
       // Apply a remembered theme before the first paint. Without one, the page follows the system.

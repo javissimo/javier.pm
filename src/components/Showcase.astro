@@ -17,7 +17,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const phone = { widths: [240, 480], sizes: "(min-width: 58rem) 230px, 40vw" };
+// Phones are about a third of the stage wide; on a small screen that is roughly 38% of the viewport.
+const phone = { widths: [160, 240, 320, 480], sizes: "(min-width: 58rem) 220px, 38vw" };
 ---
 
 <article class={`case case--${project.id}`}>
@@ -84,8 +85,8 @@ const phone = { widths: [240, 480], sizes: "(min-width: 58rem) 230px, 40vw" };
             <Image
               src={minibarConsole}
               alt={project.shots[0]}
-              widths={[768]}
-              sizes="(min-width: 58rem) 560px, 86vw"
+              widths={[400, 600, 768]}
+              sizes="(min-width: 58rem) 520px, 78vw"
             />
           </figure>
           <figure class="phone phone--light">

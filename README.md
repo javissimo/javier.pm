@@ -19,6 +19,8 @@ pnpm run build     # static output in dist/
 | The two product showcases (markup) and their screens, logos | `src/components/Showcase.astro`, `src/assets/showcase/` |
 | Colours, type and layout | `src/styles/global.css` |
 | Head, metadata and the theme switch | `src/layouts/Base.astro` |
+| Search and AI crawlers: `robots.txt`, `sitemap.xml`, `llms.txt` (built from the content) | `src/pages/*.ts` |
+| Structured data (WebSite, ProfilePage, Person) and meta tags | `src/layouts/Base.astro` |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
 
 ## The figure
