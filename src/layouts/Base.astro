@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { copy, links, type Lang } from "../content/site";
+import { copy, links, url, type Lang } from "../content/site";
 import frauncesUrl from "../assets/fonts/fraunces-latin-opsz-normal.woff2?url";
 import sansUrl from "../assets/fonts/instrument-sans-latin-wght-normal.woff2?url";
 
@@ -16,14 +16,16 @@ const t = copy[lang];
 const title = Astro.props.title ?? t.meta.title;
 const description = Astro.props.description ?? t.meta.description;
 const site = Astro.site ?? new URL("https://javier.pm");
-const canonical = new URL(lang === "es" ? "/es/" : "/", site).href;
-const ogImage = new URL("/og.png", site).href;
+const english = new URL(url("/"), site).href;
+const spanish = new URL(url("/es/"), site).href;
+const canonical = lang === "es" ? spanish : english;
+const ogImage = new URL(url("/og.png"), site).href;
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Javier Peralta Muñoz",
-  url: site.href,
+  url: english,
   jobTitle: lang === "es" ? "Ingeniero de software" : "Software engineer",
   description,
   knowsLanguage: ["es", "en", "de"],
@@ -40,10 +42,10 @@ const person = {
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={new URL("/", site).href} />
-    <link rel="alternate" hreflang="es" href={new URL("/es/", site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="en" href={english} />
+    <link rel="alternate" hreflang="es" href={spanish} />
+    <link rel="alternate" hreflang="x-default" href={english} />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
     <meta name="color-scheme" content="light dark" />

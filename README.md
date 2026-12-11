@@ -43,5 +43,7 @@ License (the licence texts are beside the files).
 
 ## Deploy
 
-GitHub Pages, through `.github/workflows/deploy.yml` on every push to `main`. `public/CNAME` names the custom
-domain, `javier.pm`, whose DNS already points at GitHub Pages.
+GitHub Pages, through `.github/workflows/deploy.yml` on every push to `main`. The workflow asks Pages for the
+address it serves the site at and builds for it (`SITE_ORIGIN`, `BASE_PATH` in `astro.config.mjs`): the root of
+`javier.pm` once the custom domain is attached in the repository's Pages settings, and
+`javissimo.github.io/javier.pm/` until then. Internal links go through `url()` in `src/content/site.ts` so both work.

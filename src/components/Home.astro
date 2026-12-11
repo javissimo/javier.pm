@@ -1,6 +1,6 @@
 ---
 import Factory from "./Factory.astro";
-import { copy, links, type Lang } from "../content/site";
+import { copy, links, url, type Lang } from "../content/site";
 
 interface Props {
   lang: Lang;
@@ -8,7 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = copy[lang];
-const home = lang === "es" ? "/es/" : "/";
+const home = url(lang === "es" ? "/es/" : "/");
 const year = new Date().getFullYear();
 ---
 
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
     <a href="#contact">{t.nav.contact}</a>
   </nav>
   <div class="top__tools">
-    <a class="top__lang" href={t.otherLang.href} hreflang={lang === "es" ? "en" : "es"} aria-label={t.otherLang.name}>
+    <a class="top__lang" href={url(t.otherLang.href)} hreflang={lang === "es" ? "en" : "es"} aria-label={t.otherLang.name}>
       {t.otherLang.label}
     </a>
     <button class="top__theme" type="button" data-theme-toggle aria-label={t.themeToggle} title={t.themeToggle}>

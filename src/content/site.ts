@@ -2,6 +2,9 @@
 
 export type Lang = "en" | "es";
 
+// Prefixes a path of this site with the base it is served under ("/" on javier.pm).
+export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, "") + path;
+
 export const links = {
   linkedin: "https://www.linkedin.com/in/javierpm",
   github: "https://github.com/javissimo",

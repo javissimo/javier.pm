@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { url } from "../content/site";
 ---
 
 <Base lang="en" title="404 — Off the line" description="This page does not exist." noindex>
@@ -7,6 +8,6 @@ import Base from "../layouts/Base.astro";
     <p class="lost__code">404 · no such station</p>
     <h1>Off the <em>line.</em></h1>
     <p>There is no page at this address. <span lang="es">Aquí no hay nada.</span></p>
-    <p><a class="btn" href="/">Back to the start <span aria-hidden="true">→</span></a></p>
+    <p><a class="btn" href={url("/")}>Back to the start <span aria-hidden="true">→</span></a></p>
   </main>
 </Base>
