@@ -15,6 +15,8 @@ export const GET: APIRoute = ({ site }) => {
     "",
     t.about,
     "",
+    t.freelance,
+    "",
     "## Products",
     "",
     ...t.now.projects.map(
@@ -41,7 +43,8 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Contact",
     "",
-    `- [LinkedIn](${links.linkedin}): the quickest way to reach him`,
+    `- Email, for project enquiries: ${t.contact.email}`,
+    `- [LinkedIn](${links.linkedin})`,
     `- [GitHub](${links.github})`,
     "",
     "## Pages",

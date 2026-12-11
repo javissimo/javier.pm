@@ -48,12 +48,16 @@ interface Copy {
   meta: { title: string; description: string };
   // A slightly longer third-person paragraph, for llms.txt and structured data. Not shown on the page.
   about: string;
+  // The freelance availability in the third person, for the same two places.
+  freelance: string;
   nav: { now: string; experience: string; background: string; contact: string };
   skip: string;
   themeToggle: string;
   otherLang: { label: string; name: string; href: string };
   hero: {
     overline: string[];
+    // Stated as a fact, once: it links to the contact section.
+    status: string;
     // The headline is split so the middle word can be set in italic.
     headline: [string, string, string];
     lede: string;
@@ -86,6 +90,8 @@ interface Copy {
     body: string;
     linkedin: string;
     github: string;
+    // The address differs by language: hello@ and hola@ both reach the same inbox.
+    email: string;
     portrait: string;
   };
 }
@@ -95,16 +101,19 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Software engineer, AI agents and architecture",
       description:
-        "Javier Peralta Muñoz is a software engineer who designs enterprise software and the AI agent factories that build it. Founder of inklan.",
+        "Javier Peralta Muñoz is a software engineer who designs enterprise software and the AI agent factories that build it. Founder of inklan; takes on freelance projects.",
     },
     about:
       "Javier Peralta Muñoz is a software engineer with more than ten years of experience in enterprise software architecture on .NET, Microsoft Azure and Angular. He designs agent factories: production lines where written specs go in, AI agents plan and build, and automated tests and a person decide what ships. He is the founder of inklan and the lead software engineer of Minibar360.",
+    freelance:
+      "He takes on freelance projects where the architecture or the AI agents are the hard part. Project enquiries: hello@javier.pm.",
     nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
     themeToggle: "Switch between light and dark",
     otherLang: { label: "ES", name: "ES: versión en español", href: "/es/" },
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
+      status: "Taking on freelance projects",
       headline: ["Architecture for the ", "agent", " era."],
       lede: "I’m Javier. I design enterprise software and the agent factories that build it.",
       ctaWork: "What I’m building",
@@ -258,9 +267,10 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contact",
       title: ["Say ", "hello."],
-      body: "LinkedIn is the quickest way to reach me.",
-      linkedin: "Message me on LinkedIn",
+      body: "I take on freelance projects where the architecture or the agents are the hard part.",
+      linkedin: "LinkedIn",
       github: "GitHub",
+      email: "hello@javier.pm",
       portrait: "Javier smiling on a mountain trail, giving a thumbs-up",
     },
   },
@@ -269,16 +279,19 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Ingeniero de software, agentes de IA y arquitectura",
       description:
-        "Javier Peralta Muñoz es un ingeniero de software que diseña software empresarial y las fábricas de agentes de IA que lo construyen. Fundador de inklan.",
+        "Javier Peralta Muñoz es un ingeniero de software que diseña software empresarial y las fábricas de agentes de IA que lo construyen. Fundador de inklan; acepta proyectos como freelance.",
     },
     about:
       "Javier Peralta Muñoz es un ingeniero de software con más de diez años de experiencia en arquitectura de software empresarial sobre .NET, Microsoft Azure y Angular. Diseña fábricas de agentes: líneas de producción en las que entran especificaciones escritas, los agentes de IA planifican y construyen, y las pruebas automáticas y una persona deciden qué se entrega. Es el fundador de inklan y el ingeniero de software principal de Minibar360.",
+    freelance:
+      "Acepta proyectos como freelance en los que la arquitectura o los agentes de IA son la parte difícil. Consultas sobre proyectos: hola@javier.pm.",
     nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
     otherLang: { label: "EN", name: "EN: English version", href: "/" },
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
+      status: "Acepto proyectos como freelance",
       headline: ["Arquitectura para la era de los ", "agentes", "."],
       lede: "Soy Javier. Diseño software empresarial y las fábricas de agentes que lo construyen.",
       ctaWork: "En qué estoy trabajando",
@@ -432,9 +445,10 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contacto",
       title: ["Di ", "hola."],
-      body: "LinkedIn es la forma más rápida de dar conmigo.",
-      linkedin: "Escríbeme por LinkedIn",
+      body: "Acepto proyectos como freelance en los que la arquitectura o los agentes son la parte difícil.",
+      linkedin: "LinkedIn",
       github: "GitHub",
+      email: "hola@javier.pm",
       portrait: "Javier sonriendo en un sendero de montaña, con el pulgar hacia arriba",
     },
   },

@@ -42,6 +42,9 @@ const year = new Date().getFullYear();
       <p class="overline">
         {t.hero.overline.map((item) => <span>{item}</span>)}
       </p>
+      <p class="status">
+        <a href="#contact"><span class="sec__token" aria-hidden="true" />{t.hero.status}</a>
+      </p>
       <h1>
         {t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}
       </h1>
@@ -145,9 +148,8 @@ const year = new Date().getFullYear();
       <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
       <p class="contact__body">{t.contact.body}</p>
       <p class="hero__cta">
-        <a class="btn btn--solid" href={links.linkedin} rel="me noopener">
-          {t.contact.linkedin} <span aria-hidden="true">↗</span>
-        </a>
+        <a class="btn btn--solid" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+        <a class="btn" href={links.linkedin} rel="me noopener">{t.contact.linkedin} <span aria-hidden="true">↗</span></a>
         <a class="btn" href={links.github} rel="me noopener">{t.contact.github} <span aria-hidden="true">↗</span></a>
       </p>
       <figure class="portrait">

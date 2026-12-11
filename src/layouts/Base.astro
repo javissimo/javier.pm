@@ -57,7 +57,21 @@ const graph = {
       familyName: "Peralta Muñoz",
       url: english,
       jobTitle: occupation,
-      description: t.about,
+      description: `${t.about} ${t.freelance}`,
+      email: t.contact.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: lang === "es" ? "Proyectos" : "Project enquiries",
+        email: t.contact.email,
+        availableLanguage: ["es", "en"],
+      },
+      makesOffer: {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: lang === "es" ? "Proyectos como freelance: arquitectura de software y agentes de IA" : "Freelance projects: software architecture and AI agents",
+        },
+      },
       knowsAbout: [
         "AI agents",
         "Agent factories",
