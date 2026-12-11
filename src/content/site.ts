@@ -233,10 +233,10 @@ export const copy: Record<Lang, Copy> = {
         items: [
           ["Spanish", "Native"],
           ["English", "Professional"],
-          ["German", "Working knowledge"],
+          ["Portuguese", "Intermediate"],
         ],
       },
-      offline: { label: "Off the clock", text: "Piano, guitar, cooking, travel." },
+      offline: { label: "Off the clock", text: "Yoga, guitar, cooking, travel." },
     },
     contact: {
       label: "Contact",
@@ -401,10 +401,10 @@ export const copy: Record<Lang, Copy> = {
         items: [
           ["Español", "Nativo"],
           ["Inglés", "Profesional"],
-          ["Alemán", "Intermedio"],
+          ["Portugués", "Intermedio"],
         ],
       },
-      offline: { label: "Fuera de horas", text: "Piano, guitarra, cocina, viajes." },
+      offline: { label: "Fuera de horas", text: "Yoga, guitarra, cocina, viajes." },
     },
     contact: {
       label: "Contacto",
