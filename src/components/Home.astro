@@ -1,5 +1,5 @@
 ---
-import Constellation from "./Constellation.astro";
+import Factory from "./Factory.astro";
 import { copy, links, type Lang } from "../content/site";
 
 interface Props {
@@ -9,10 +9,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const home = lang === "es" ? "/es/" : "/";
-
-// Section numbers in 3-bit Gray code; the four principles use the 2-bit one.
-const code = { now: "000", experience: "001", approach: "011", background: "010", contact: "110" };
-const gray2 = ["00", "01", "11", "10"];
 const year = new Date().getFullYear();
 ---
 
@@ -20,8 +16,8 @@ const year = new Date().getFullYear();
   <a class="top__name" href={home}>Javier Peralta Muñoz</a>
   <nav class="top__nav" aria-label={lang === "es" ? "Secciones" : "Sections"}>
     <a href="#now">{t.nav.now}</a>
+    <a href="#factory">{t.nav.factory}</a>
     <a href="#experience">{t.nav.experience}</a>
-    <a href="#approach">{t.nav.approach}</a>
     <a href="#background">{t.nav.background}</a>
     <a href="#contact">{t.nav.contact}</a>
   </nav>
@@ -47,55 +43,87 @@ const year = new Date().getFullYear();
       <h1>
         {t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}
       </h1>
-      <p class="hero__lede">{t.hero.lede[0]}</p>
-      <p class="hero__aside">{t.hero.lede[1]}</p>
+      <p class="hero__lede">{t.hero.lede}</p>
+      <p class="hero__aside">{t.hero.aside}</p>
       <p class="hero__cta">
         <a class="btn btn--solid" href="#now">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a>
         <a class="btn" href="#contact">{t.hero.ctaContact}</a>
       </p>
     </div>
-    <Constellation lang={lang} />
+    <Factory lang={lang} />
   </section>
 
   <section class="sec" id="now" aria-labelledby="now-title">
-    <p class="sec__tag"><span class="sec__code">{code.now}</span> {t.now.label}</p>
+    <p class="sec__tag"><span class="sec__code">01</span> {t.now.label}</p>
     <div class="sec__body">
-      <article class="sheet">
-        <p class="sheet__strip">
-          <span>{t.now.kicker}</span>
-          <span>2025 –</span>
-        </p>
-        <div class="sheet__main">
-          <h2 id="now-title" class="sheet__title">
-            <span class="sheet__name">{t.now.title[0]}</span>
-            <span class="sheet__tagline">{t.now.title[1]}</span>
-          </h2>
-          {t.now.body.map((p) => <p>{p}</p>)}
-          <p>
-            <a class="btn btn--solid" href={links.inklan} rel="noopener">
-              {t.now.link} <span aria-hidden="true">↗</span>
-            </a>
-          </p>
-        </div>
-        <div class="sheet__side">
-          <dl class="facts">
-            {
-              t.now.facts.map(([key, value]) => (
-                <div>
-                  <dt>{key}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <p class="sheet__hood"><span class="label">{t.now.hood.label}</span> {t.now.hood.text}</p>
-        </div>
-      </article>
+      <h2 id="now-title" class="sec__title">{t.now.title}</h2>
+      <div class="sheets">
+        {
+          t.now.projects.map((project) => (
+            <article class="sheet">
+              <p class="sheet__strip">
+                <span>{project.kicker}</span>
+                <span>{project.since}</span>
+              </p>
+              <div class="sheet__main">
+                <h3 class="sheet__title">
+                  <span class="sheet__name">{project.name}</span>
+                  <span class="sheet__tagline">{project.tagline}</span>
+                </h3>
+                {project.body.map((p) => (
+                  <p>{p}</p>
+                ))}
+                <p>
+                  <a class="btn btn--solid" href={project.link.href} rel="noopener">
+                    {project.link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              </div>
+              <div class="sheet__side">
+                <dl class="facts">
+                  {project.facts.map(([key, value]) => (
+                    <div>
+                      <dt>{key}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {project.hood && (
+                  <p class="sheet__hood">
+                    <span class="label">{project.hood.label}</span> {project.hood.text}
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="factory" aria-labelledby="factory-title">
+    <p class="sec__tag"><span class="sec__code">02</span> {t.factory.label}</p>
+    <div class="sec__body">
+      <h2 id="factory-title" class="sec__title">{t.factory.title}</h2>
+      <p class="sec__intro">{t.factory.intro}</p>
+      <ol class="principles">
+        {
+          t.factory.items.map((item, i) => (
+            <li>
+              <span class="principles__n" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
   <section class="sec" id="experience" aria-labelledby="experience-title">
-    <p class="sec__tag"><span class="sec__code">{code.experience}</span> {t.experience.label}</p>
+    <p class="sec__tag"><span class="sec__code">03</span> {t.experience.label}</p>
     <div class="sec__body">
       <h2 id="experience-title" class="sec__title">{t.experience.title}</h2>
       <ol class="jobs">
@@ -110,9 +138,13 @@ const year = new Date().getFullYear();
               </div>
               <div class="job__what">
                 <p>{job.text}</p>
-                <ul class="tags">
-                  {job.stack.map((item) => <li>{item}</li>)}
-                </ul>
+                {job.stack.length > 0 && (
+                  <ul class="tags">
+                    {job.stack.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))
@@ -121,30 +153,23 @@ const year = new Date().getFullYear();
     </div>
   </section>
 
-  <section class="sec" id="approach" aria-labelledby="approach-title">
-    <p class="sec__tag"><span class="sec__code">{code.approach}</span> {t.approach.label}</p>
-    <div class="sec__body">
-      <h2 id="approach-title" class="sec__title">{t.approach.title}</h2>
-      <ol class="principles">
-        {
-          t.approach.items.map((item, i) => (
-            <li>
-              <span class="principles__bits" aria-hidden="true">
-                {gray2[i]}
-              </span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
   <section class="sec" id="background" aria-labelledby="background-title">
-    <p class="sec__tag"><span class="sec__code">{code.background}</span> {t.background.label}</p>
+    <p class="sec__tag"><span class="sec__code">04</span> {t.background.label}</p>
     <div class="sec__body">
       <h2 id="background-title" class="sec__title">{t.background.title}</h2>
+      <div class="toolbox">
+        <h3 class="label">{t.background.toolbox.label}</h3>
+        <dl class="facts facts--wide">
+          {
+            t.background.toolbox.items.map(([key, value]) => (
+              <div>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
       <div class="bg">
         <div class="bg__edu">
           <h3 class="label">{t.background.education.label}</h3>
@@ -183,7 +208,7 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
-    <p class="sec__tag"><span class="sec__code">{code.contact}</span> {t.contact.label}</p>
+    <p class="sec__tag"><span class="sec__code">05</span> {t.contact.label}</p>
     <div class="sec__body">
       <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
       <p class="contact__body">{t.contact.body}</p>
@@ -198,7 +223,6 @@ const year = new Date().getFullYear();
 </main>
 
 <footer class="foot">
-  <p>{t.footer.gray}</p>
   <p>{t.footer.privacy}</p>
   <p class="foot__end">
     <span>© {year} Javier Peralta Muñoz</span>

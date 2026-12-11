@@ -242,16 +242,16 @@ main {
   gap: 0.2rem 0.9rem;
   color: var(--ink-2);
 }
-.overline span + span::before {
+.overline span:not(:last-child)::after {
   content: "/";
-  margin-right: 0.9rem;
+  margin-left: 0.9rem;
   color: var(--signal);
 }
 
 h1 {
   margin-top: 1.4rem;
   font-family: var(--serif);
-  font-size: clamp(3.1rem, 1.6rem + 6.6vw, 7.25rem);
+  font-size: clamp(2.7rem, 1.5rem + 5vw, 5.75rem);
   font-weight: 380;
   line-height: 0.94;
   letter-spacing: -0.038em;
@@ -306,193 +306,149 @@ h1 em {
   color: var(--paper);
 }
 
-/* Fig. 1: the constellation */
-.qam {
+/* Fig. 1: the agent factory */
+.fab {
   width: 100%;
-  max-width: 34rem;
+  max-width: 36rem;
   justify-self: center;
 }
 @media (min-width: 62rem) {
-  .qam {
+  .fab {
     justify-self: end;
   }
 }
-.qam__plot {
-  position: relative;
-  aspect-ratio: 1;
+.fab__plot {
   border: 1px solid var(--ink);
-  /* Graph paper: a fine grid, with the decision boundaries between symbols drawn a little stronger. */
-  background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size:
-    25% 25%,
-    25% 25%,
-    6.25% 6.25%,
-    6.25% 6.25%;
+  /* Graph paper. */
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.25rem 1.25rem;
   background-position: -1px -1px;
 }
-/* The I and Q axes. */
-.qam__plot::before,
-.qam__plot::after {
-  content: "";
-  position: absolute;
-  background: var(--ink);
-  opacity: 0.55;
-}
-.qam__plot::before {
-  left: 0;
-  right: 0;
-  top: calc(50% - 0.5px);
-  height: 1px;
-}
-.qam__plot::after {
-  top: 0;
-  bottom: 0;
-  left: calc(50% - 0.5px);
-  width: 1px;
-}
-.qam canvas {
-  position: absolute;
-  inset: 0;
+.fab svg {
+  display: block;
   width: 100%;
-  height: 100%;
-  /* The script reads these two as its drawing colours. */
-  color: var(--ink);
-  text-decoration-color: var(--signal);
+  height: auto;
 }
-.qam__axis,
-.qam__quad,
-.qam__bits {
+.fab__band {
+  fill: color-mix(in srgb, var(--paper-2) 70%, transparent);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.fab__station rect {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.fab__station.is-busy rect {
+  stroke-width: 2.5;
+}
+.fab__station[data-station="review"] rect {
+  stroke: var(--signal);
+}
+.fab__name {
+  fill: var(--ink);
   font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-2);
-}
-.qam__axis {
-  position: absolute;
-  padding: 0 0.3em;
-  background: var(--paper);
-  font-style: italic;
-}
-.qam__axis--q {
-  top: 0.35rem;
-  left: 50%;
-  translate: -50% 0;
-}
-.qam__axis--i {
-  right: 0.35rem;
-  top: 50%;
-  translate: 0 -50%;
-}
-.qam__quad {
-  position: absolute;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
-.qam__quad--tl {
-  top: 0.4rem;
-  left: 0.5rem;
-}
-.qam__quad--tr {
-  top: 0.4rem;
-  right: 0.5rem;
-}
-/* The lower two sit just under the I axis: in the bottom corners they would run into the last row's names. */
-.qam__quad--bl {
-  top: calc(50% + 0.5rem);
-  left: 0.5rem;
-}
-.qam__quad--br {
-  top: calc(50% + 0.5rem);
-  right: 0.5rem;
-}
-.qam__symbols {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
-}
-.qam__symbols li {
-  position: relative;
-}
-/* The ideal point of each symbol: a small cross at the centre of its cell. */
-.qam__symbols li::before,
-.qam__symbols li::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  background: var(--signal);
-  translate: -50% -50%;
-}
-.qam__symbols li::before {
-  width: 11px;
-  height: 1.5px;
-}
-.qam__symbols li::after {
-  width: 1.5px;
-  height: 11px;
-}
-.qam__name,
-.qam__bits {
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  white-space: nowrap;
-}
-.qam__name {
-  top: calc(50% + 0.75rem);
-  padding: 0.05em 0.35em;
-  background: color-mix(in srgb, var(--paper) 86%, transparent);
+.fab__sub {
+  fill: var(--ink-2);
   font-family: var(--mono);
-  font-size: clamp(0.6rem, 0.48rem + 0.55vw, 0.76rem);
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: 9px;
+  letter-spacing: 0.04em;
 }
-.qam__bits {
-  bottom: calc(50% + 0.6rem);
-  opacity: 0.75;
+.fab__sub--rework {
+  fill: var(--signal);
 }
-@media (max-width: 30rem) {
-  .qam__bits {
-    display: none;
-  }
+.fab__wires path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
 }
-.qam__controls {
+.fab__wires .fab__rework {
+  stroke: var(--signal);
+  stroke-dasharray: 4 3;
+}
+.fab__head {
+  fill: var(--ink);
+}
+.fab__head--rework {
+  fill: var(--signal);
+}
+.fab__slot {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.3;
+}
+.fab__slot.is-on {
+  fill: var(--paper);
+  stroke-dasharray: none;
+  opacity: 1;
+}
+.fab__slot.is-busy {
+  stroke-width: 2.5;
+}
+.fab__token {
+  fill: var(--ink);
+}
+.fab__token.is-rework {
+  fill: var(--signal);
+}
+.fab__controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.8rem;
-  margin-top: 0.8rem;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
   font-family: var(--mono);
   font-size: 0.74rem;
 }
-.qam__controls label {
+.fab__controls label {
   font-weight: 500;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
-.qam__controls input {
+.fab__controls input {
   flex: 1 1 8rem;
   min-width: 6rem;
   margin: 0;
   accent-color: var(--signal);
 }
-.qam__controls output {
+.fab__controls output {
+  min-width: 1.2em;
+  font-size: 1rem;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-.qam__controls [data-snr] {
-  min-width: 4.6em;
-}
-.qam__errors {
-  color: var(--ink-2);
-}
-.qam__errors output {
-  display: inline-block;
-  min-width: 3.6em;
-  color: var(--signal);
   text-align: right;
 }
-.qam figcaption {
+.fab__stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+}
+.fab__stats dt {
+  color: var(--ink-2);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.fab__stats dd {
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.fab.is-jammed .fab__waiting dd {
+  color: var(--signal);
+}
+.fab figcaption {
   margin-top: 0.8rem;
   color: var(--ink-2);
   font-size: 0.85rem;
@@ -527,6 +483,11 @@ h1 em {
   margin-right: 0.6em;
   color: var(--signal);
 }
+.sec__intro {
+  max-width: 40rem;
+  margin: calc(-1 * clamp(0.75rem, 2vw, 1.75rem)) 0 clamp(2rem, 4vw, 3rem);
+  font-size: 1.12em;
+}
 .sec__title {
   max-width: 20ch;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
@@ -538,7 +499,11 @@ h1 em {
   text-wrap: balance;
 }
 
-/* 000 Now: inklan, laid out like the first page of a datasheet. */
+/* 01 Now: each product laid out like the first page of a datasheet. */
+.sheets {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
 .sheet {
   display: grid;
   border: 1px solid var(--ink);
@@ -634,7 +599,7 @@ h1 em {
   text-transform: uppercase;
 }
 
-/* 001 Experience */
+/* 03 Experience */
 .job {
   display: grid;
   gap: 0.6rem 2rem;
@@ -685,7 +650,7 @@ h1 em {
   font-size: 0.7rem;
 }
 
-/* 011 Approach */
+/* 02 Factory */
 .principles {
   display: grid;
   gap: 0;
@@ -709,7 +674,7 @@ h1 em {
     padding-left: 2.5rem;
   }
 }
-.principles__bits {
+.principles__n {
   color: var(--signal);
   font: 500 0.72rem var(--mono);
   letter-spacing: 0.09em;
@@ -727,7 +692,27 @@ h1 em {
   color: var(--ink-2);
 }
 
-/* 010 Background */
+/* 04 Background */
+.toolbox {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.toolbox .label {
+  margin-bottom: 1rem;
+  color: var(--ink-2);
+}
+.facts--wide > div:first-child {
+  padding-top: 0.6rem;
+}
+.facts--wide {
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 52rem) {
+  .facts--wide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+}
 .bg {
   display: grid;
   gap: 2.5rem clamp(2rem, 5vw, 5rem);
@@ -783,7 +768,7 @@ h1 em {
   grid-template-columns: 5.5rem minmax(0, 1fr);
 }
 
-/* 110 Contact */
+/* 05 Contact */
 .contact__title {
   font-family: var(--serif);
   font-size: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
@@ -842,7 +827,7 @@ h1 em {
 @media print {
   .top__nav,
   .top__tools,
-  .qam__controls,
+  .fab__controls,
   .hero__cta {
     display: none;
   }

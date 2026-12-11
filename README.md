@@ -15,20 +15,20 @@ pnpm run build     # static output in dist/
 | --- | --- |
 | Every word on the page, both languages | `src/content/site.ts` |
 | Page structure | `src/components/Home.astro` |
-| The 16-QAM figure in the hero (markup and script) | `src/components/Constellation.astro` |
+| The agent factory figure in the hero (diagram and simulation) | `src/components/Factory.astro` |
 | Colours, type and layout | `src/styles/global.css` |
 | Head, metadata and the theme switch | `src/layouts/Base.astro` |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
 
 ## The figure
 
-The hero plots the stack as a 16-QAM constellation, the modulation of my thesis. The script draws real samples: a
-random symbol plus Gaussian noise whose variance follows from the slider's SNR (mean symbol energy 10, so
-`sigma² = 10 / (2 · 10^(SNR/10))`), and counts a symbol error whenever a sample lands outside its own decision
-region. The labels are HTML in a 4 × 4 grid over the canvas, so they are real text. With `prefers-reduced-motion`
-the figure is a still image that redraws when the slider moves.
-
-Sections are numbered in 3-bit Gray code and the four principles in 2-bit Gray code, like the symbols.
+The hero is a small simulation of an agent factory: a spec is planned, built by agents, verified by tests, reviewed
+by a person and shipped. The diagram is static SVG; the script moves the work items through it. Each station has a
+service time, the tests reject a share of the builds (which go back to the agents, in red), and both queues have a
+work-in-progress limit, so the line stops pulling specs when one is full. The slider sets how many agents build.
+There is one reviewer, so past three or so agents the work piles up in front of the review: the point of the
+figure. The constants are at the top of the script. With `prefers-reduced-motion` the figure is a still image of the
+line after it has run for a while, redrawn when the slider moves.
 
 ## Theme
 

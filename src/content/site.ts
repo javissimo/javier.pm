@@ -6,16 +6,24 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/javierpm",
   github: "https://github.com/javissimo",
   inklan: "https://inklan.com",
+  minibar360: "https://minibar360.com",
 };
 
-// The hero figure: 16 symbols of a 16-QAM constellation, four per quadrant.
-// Row order is top to bottom (Q = +3, +1, -1, -3); column order is left to right (I = -3, -1, +1, +3).
-export const constellation = [
-  ["TypeScript", "Angular", "C#", ".NET"],
-  ["Capacitor", "Tailwind", "PostgreSQL", "RabbitMQ"],
-  ["DDD", "CQRS", "Kubernetes", "Terraform"],
-  ["Testing", "Scrum", "Azure", "CI/CD"],
-];
+interface Station {
+  name: string;
+  sub: string;
+}
+
+interface Project {
+  name: string;
+  kicker: string;
+  since: string;
+  tagline: string;
+  body: string[];
+  facts: [string, string][];
+  hood?: { label: string; text: string };
+  link: { label: string; href: string };
+}
 
 interface Job {
   years: string;
@@ -28,7 +36,7 @@ interface Job {
 
 interface Copy {
   meta: { title: string; description: string };
-  nav: { now: string; experience: string; approach: string; background: string; contact: string };
+  nav: { now: string; factory: string; experience: string; background: string; contact: string };
   skip: string;
   themeToggle: string;
   otherLang: { label: string; name: string; href: string };
@@ -36,161 +44,210 @@ interface Copy {
     overline: string[];
     // The headline is split so the middle word can be set in italic.
     headline: [string, string, string];
-    lede: string[];
+    lede: string;
+    aside: string;
     ctaWork: string;
     ctaContact: string;
   };
   figure: {
-    quadrants: { tl: string; tr: string; bl: string; br: string };
-    listLabel: string;
-    snr: string;
-    errors: string;
+    alt: string;
+    stations: Record<"spec" | "plan" | "build" | "verify" | "review" | "ship", Station>;
+    rework: string;
+    agents: string;
+    shipped: string;
+    reworked: string;
+    waiting: string;
     caption: string;
   };
-  now: {
-    label: string;
-    kicker: string;
-    title: [string, string];
-    body: string[];
-    facts: [string, string][];
-    hood: { label: string; text: string };
-    link: string;
-  };
+  now: { label: string; title: string; projects: Project[] };
+  factory: { label: string; title: string; intro: string; items: { title: string; text: string }[] };
   experience: { label: string; title: string; jobs: Job[] };
-  approach: { label: string; title: string; items: { title: string; text: string }[] };
   background: {
     label: string;
     title: string;
+    toolbox: { label: string; items: [string, string][] };
     education: { label: string; items: { years: string; title: string; place: string; note?: string }[] };
     languages: { label: string; items: [string, string][] };
     offline: { label: string; text: string };
   };
   contact: { label: string; title: [string, string]; body: string; linkedin: string; github: string };
-  footer: { gray: string; privacy: string; built: string };
+  footer: { privacy: string; built: string };
 }
 
 export const copy: Record<Lang, Copy> = {
   en: {
     meta: {
-      title: "Javier Peralta Muñoz — Software engineer",
+      title: "Javier Peralta Muñoz — Software engineer, AI agents and architecture",
       description:
-        "Software engineer in southern Spain. Ten years building cloud software with teams; now designing, building and running inklan on my own.",
+        "Software engineer in southern Spain. Scalable .NET, Azure and Angular architectures, and the AI agent factories that build them.",
     },
-    nav: { now: "Now", experience: "Experience", approach: "Approach", background: "Background", contact: "Contact" },
+    nav: { now: "Now", factory: "Factory", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
     themeToggle: "Switch between light and dark",
     otherLang: { label: "ES", name: "Versión en español", href: "/es/" },
     hero: {
-      overline: ["Software engineer", "Southern Spain", "Remote"],
-      headline: ["Pulling ", "signal", " out of noise."],
-      lede: [
-        "I’m Javier. I trained as a telecommunication engineer, spent a decade building cloud software with teams in Madrid, and now design, build and run inklan on my own.",
-        "The job was the same every time: find the part that matters, and make it hold.",
-      ],
+      overline: ["Software engineer", "Agents and architecture", "Southern Spain"],
+      headline: ["Architecture for the ", "agent", " era."],
+      lede: "I’m Javier. For more than ten years I have designed .NET, Azure and Angular systems that hold up in production. Now I also design the agent factories that build them: specs in, reviewed software out.",
+      aside:
+        "Agents can write the code. The architecture, the gates and the costs are still a person’s job.",
       ctaWork: "What I’m building",
       ctaContact: "Get in touch",
     },
     figure: {
-      quadrants: { tl: "Frontend", tr: "Backend", bl: "Practice", br: "Platform" },
-      listLabel: "What I work with",
-      snr: "SNR",
-      errors: "Symbol errors",
+      alt: "Diagram of an agent factory: a spec is planned, built by agents, verified by tests, reviewed by a person and shipped. Work that fails verification goes back to the agents.",
+      stations: {
+        spec: { name: "Spec", sub: "proposal" },
+        plan: { name: "Plan", sub: "design" },
+        build: { name: "Build", sub: "agents" },
+        verify: { name: "Verify", sub: "tests" },
+        review: { name: "Review", sub: "a person" },
+        ship: { name: "Ship", sub: "production" },
+      },
+      rework: "rework",
+      agents: "Agents",
+      shipped: "Shipped",
+      reworked: "Reworked",
+      waiting: "Waiting on review",
       caption:
-        "What I work with, plotted as a 16-QAM constellation: the modulation I implemented on an FPGA for my thesis. Each cloud is one symbol, received through noise. Raise the SNR and they resolve.",
+        "An agent factory, simulated. Specs are planned, built by agents, verified by tests and reviewed by a person. Add agents and watch where the work piles up: a line is only as fast as its gates.",
     },
     now: {
       label: "Now",
-      kicker: "Founder and only engineer",
-      title: ["inklan", "Less scrolling. More going out."],
-      body: [
-        "inklan shows you what’s on near you, who is going, and gives you a chat to make the plan happen. It is for people who want a wider circle, and for the venues, clubs and associations that bring them together.",
-        "I am the whole team: the idea, the design, the iOS and Android apps, the portal for organizations, the servers and the support inbox.",
+      title: "Two products in production.",
+      projects: [
+        {
+          name: "inklan",
+          kicker: "Founder",
+          since: "2026 –",
+          tagline: "Less scrolling. More going out.",
+          body: [
+            "A social app for discovering events, making plans and joining communities, live on iOS and Android, with a portal where organizations sell tickets.",
+            "I designed and built it end to end: the product, the apps, the backend, the infrastructure and the support inbox.",
+          ],
+          facts: [
+            ["Team", "1 person"],
+            ["Products", "iOS app, Android app, web portal"],
+            ["Launch", "8 countries, 7 languages"],
+            ["Funding", "Self-funded, 0 investors"],
+            ["Privacy", "Encrypted chats, no ads, no trackers"],
+          ],
+          hood: {
+            label: "Under the hood",
+            text: ".NET microservices on Kubernetes, PostgreSQL and RabbitMQ behind them, Angular and Capacitor in front, Terraform and GitOps underneath. Hosted in Europe.",
+          },
+          link: { label: "Visit inklan.com", href: links.inklan },
+        },
+        {
+          name: "Minibar360",
+          kicker: "Lead software engineer",
+          since: "2026 –",
+          tagline: "From an empty repository to production in about two months.",
+          body: [
+            "Hotel guests pay for the minibar from their phone, and the people who restock the rooms work from the same platform.",
+            "I built it from scratch as principal developer.",
+          ],
+          facts: [
+            ["Backend", ".NET 11 microservices"],
+            ["Frontend", "Angular"],
+            ["Payments", "Stripe"],
+            ["IoT", "A hub for Zigbee door sensors"],
+            ["Platform", "Kubernetes with GitOps on Scaleway"],
+          ],
+          link: { label: "Visit minibar360.com", href: links.minibar360 },
+        },
       ],
-      facts: [
-        ["Team", "1 person"],
-        ["Products", "iOS app, Android app, web portal"],
-        ["Launch", "8 countries, 7 languages"],
-        ["Funding", "Self-funded, 0 investors"],
-        ["Privacy", "Encrypted chats, no ads, no trackers"],
-        ["Open data", "100+ public event calendars in one place"],
+    },
+    factory: {
+      label: "Factory",
+      title: "An agent factory is mostly architecture.",
+      intro:
+        "A factory is what you get when agents stop being a chat window and become a production line: written specs go in, agents plan and build, and tests and a person decide what ships. It is how I build inklan and Minibar360.",
+      items: [
+        {
+          title: "Specs are the interface",
+          text: "Every change starts as a written proposal that agents and people can both read and argue with. inklan alone has close to 300 of them archived, against 76 living specs.",
+        },
+        {
+          title: "One rulebook, every tool",
+          text: "Standards, skills and agent roles live in one place and are shared by Claude Code, Copilot, Codex, Cursor and Gemini. The line does not depend on one vendor.",
+        },
+        {
+          title: "Gates before speed",
+          text: "Adding agents is the easy part. Automated tests and a human review sit between an agent and production, and designing those gates is the real work.",
+        },
+        {
+          title: "Cost and failure are design inputs",
+          text: "Which model does which task, what it may spend, and what happens when it refuses or times out are decided in the architecture, and recorded.",
+        },
       ],
-      hood: {
-        label: "Under the hood",
-        text: ".NET microservices on Kubernetes, PostgreSQL and RabbitMQ behind them, Angular and Capacitor in front, Terraform and GitOps underneath. Hosted in Europe.",
-      },
-      link: "Visit inklan.com",
     },
     experience: {
       label: "Experience",
       title: "Ten years of other people’s production systems.",
       jobs: [
         {
-          years: "2021 –",
-          company: "atwork",
-          place: "Madrid · remote",
-          role: "Full-stack engineer",
-          text: "Built a multitenant product across every layer: a .NET backend following DDD and CQRS, an Angular frontend with NgRx and our own component library, and infrastructure as code deployed through Azure pipelines.",
-          stack: [".NET", "Angular", "NgRx", "Cypress", "Azure", "Terraform"],
+          years: "2026 –",
+          company: "Oliver James",
+          place: "Remote",
+          role: "Software engineer, freelance",
+          text: "A freelance engineering contract, alongside my own products.",
+          stack: [],
+        },
+        {
+          years: "2022 – 2026",
+          company: "VavaCars",
+          place: "Remote",
+          role: "Lead development engineer, previously senior software engineer",
+          text: "Four years, from senior to lead. Brought several enterprise applications into an Nx monorepo, delivered hybrid mobile and web applications from scratch to production, created the component library used across the whole ecosystem, and designed and ran microservices on Kubernetes.",
+          stack: [".NET", "Azure", "Nx", "Kubernetes"],
+        },
+        {
+          years: "2021 – 2022",
+          company: "atwork.",
+          place: "Madrid, remote",
+          role: "Full-stack developer",
+          text: "Designed the CI/CD strategy and the infrastructure, and shaped a .NET 6 backend with DDD and CQRS, a feature-based Angular frontend, and our own component library and design system.",
+          stack: [".NET 6", "Angular", "Terraform", "Azure DevOps", "SpecFlow", "SonarQube"],
         },
         {
           years: "2021",
           company: "Daimler Group Services Madrid",
           place: "Madrid",
           role: "Senior software engineer",
-          text: "Owned the architecture and development of a web application inside eXtollo, Daimler’s big data platform.",
-          stack: ["C#", ".NET Core", "Vue.js", "SQL", "SAFe"],
+          text: "Web applications for eXtollo, Daimler’s big data platform.",
+          stack: [".NET Core", "Vue.js", "SAFe"],
         },
         {
           years: "2017 – 2021",
           company: "Visma Labs",
           place: "Madrid",
-          role: "Software engineer and Scrum Master",
-          text: "Joined as a QA engineer automating tests for HR software, moved into development, and ended up running the team’s Scrum as well as writing its code.",
-          stack: ["C#", ".NET Core", "Angular", "Selenium", "SpecFlow", "Azure DevOps"],
+          role: "Software engineer, previously QA engineer",
+          text: "Started in QA, automating tests, then moved into development: microservices deployed through YAML pipelines, and an early micro-frontends architecture.",
+          stack: [".NET Core", "Angular", "Azure DevOps", "Selenium", "JMeter", "SpecFlow"],
         },
         {
           years: "2016 – 2017",
           company: "EY",
           place: "Madrid",
-          role: "Technology consultant",
-          text: "First job out of university: enterprise software on the Microsoft stack.",
-          stack: ["C#", ".NET", "SQL Server"],
-        },
-        {
-          years: "2014 – 2015",
-          company: "Karlsruhe Institute of Technology",
-          place: "Karlsruhe, Germany",
-          role: "Research software support",
-          text: "Supported in-house simulation codes at the Institute for Neutron Physics and Reactor Technology while writing my thesis.",
-          stack: ["C++", "Fortran", "CMake"],
-        },
-      ],
-    },
-    approach: {
-      label: "Approach",
-      title: "How I like to work.",
-      items: [
-        {
-          title: "Common-sense architecture",
-          text: "Design for the load and the team you actually have, and leave it easy to change when either grows.",
-        },
-        {
-          title: "Automate the toil",
-          text: "Pipelines, tests and infrastructure as code. People should spend their time on the decisions a machine can’t make.",
-        },
-        {
-          title: "End to end",
-          text: "I would rather understand the whole path, from a tap on a phone to a row in a database, than own a single layer of it.",
-        },
-        {
-          title: "Better together",
-          text: "Seniority shows in how much the people around you grow. I look for teams that don’t compete with themselves.",
+          role: "Business consultant",
+          text: "Software development in .NET and database modelling in SQL Server.",
+          stack: ["C#", "Visual Basic", "SQL Server"],
         },
       ],
     },
     background: {
       label: "Background",
-      title: "Where it comes from.",
+      title: "What I work with, and where it comes from.",
+      toolbox: {
+        label: "Toolbox",
+        items: [
+          ["Agents", "Claude Code, Copilot, Codex, OpenSpec, MCP"],
+          ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
+          ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
+          ["Platform", "Azure, Kubernetes, Terraform, GitOps"],
+        ],
+      },
       education: {
         label: "Education",
         items: [
@@ -201,9 +258,9 @@ export const copy: Record<Lang, Copy> = {
           },
           {
             years: "2010 – 2016",
-            title: "BSc in Telecommunication Engineering",
-            place: "Universidad Carlos III de Madrid · bilingual degree, English and Spanish",
-            note: "Erasmus year at the Karlsruhe Institute of Technology. Thesis: Efficient Implementation of a 16-QAM Transceiver System in a FPGA Platform.",
+            title: "Bachelor in Telecommunication Technologies",
+            place: "Universidad Carlos III de Madrid",
+            note: "Erasmus+ year in electrical engineering and information technology at the Karlsruhe Institute of Technology.",
           },
         ],
       },
@@ -223,12 +280,11 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contact",
       title: ["Say ", "hello."],
-      body: "LinkedIn is the quickest way to reach me. The code I can show lives on GitHub.",
+      body: "I work well on my own, but it is always better together. LinkedIn is the quickest way to reach me.",
       linkedin: "Message me on LinkedIn",
       github: "GitHub",
     },
     footer: {
-      gray: "Sections are numbered in Gray code, like the symbols above: each differs from the last by one bit.",
       privacy: "No cookies, no analytics, nothing loaded from anyone else.",
       built: "Set in Fraunces and IBM Plex Mono. Built with Astro in southern Spain.",
     },
@@ -236,125 +292,177 @@ export const copy: Record<Lang, Copy> = {
 
   es: {
     meta: {
-      title: "Javier Peralta Muñoz — Ingeniero de software",
+      title: "Javier Peralta Muñoz — Ingeniero de software, agentes de IA y arquitectura",
       description:
-        "Ingeniero de software en el sur de España. Diez años construyendo software en la nube en equipo; ahora diseño, desarrollo y opero inklan por mi cuenta.",
+        "Ingeniero de software en el sur de España. Arquitecturas escalables en .NET, Azure y Angular, y las fábricas de agentes de IA que las construyen.",
     },
-    nav: { now: "Ahora", experience: "Experiencia", approach: "Enfoque", background: "Formación", contact: "Contacto" },
+    nav: { now: "Ahora", factory: "Fábrica", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
     otherLang: { label: "EN", name: "English version", href: "/" },
     hero: {
-      overline: ["Ingeniero de software", "Sur de España", "En remoto"],
-      headline: ["Sacar la ", "señal", " del ruido."],
-      lede: [
-        "Soy Javier. Me formé como ingeniero de telecomunicación, pasé una década construyendo software en la nube con equipos en Madrid, y ahora diseño, desarrollo y opero inklan por mi cuenta.",
-        "El trabajo ha sido siempre el mismo: encontrar lo que importa y hacer que aguante.",
-      ],
+      overline: ["Ingeniero de software", "Agentes y arquitectura", "Sur de España"],
+      headline: ["Arquitectura para la era de los ", "agentes", "."],
+      lede: "Soy Javier. Llevo más de diez años diseñando sistemas en .NET, Azure y Angular que aguantan en producción. Ahora también diseño las fábricas de agentes que los construyen: entran especificaciones, sale software revisado.",
+      aside:
+        "Los agentes pueden escribir el código. La arquitectura, los controles y los costes siguen siendo cosa de una persona.",
       ctaWork: "En qué estoy trabajando",
       ctaContact: "Escríbeme",
     },
     figure: {
-      quadrants: { tl: "Frontend", tr: "Backend", bl: "Práctica", br: "Plataforma" },
-      listLabel: "Con qué trabajo",
-      snr: "SNR",
-      errors: "Errores de símbolo",
+      alt: "Diagrama de una fábrica de agentes: una especificación se planifica, la construyen agentes, la verifican pruebas, la revisa una persona y se entrega. Lo que no pasa la verificación vuelve a los agentes.",
+      stations: {
+        spec: { name: "Spec", sub: "propuesta" },
+        plan: { name: "Plan", sub: "diseño" },
+        build: { name: "Construir", sub: "agentes" },
+        verify: { name: "Verificar", sub: "pruebas" },
+        review: { name: "Revisar", sub: "una persona" },
+        ship: { name: "Entregar", sub: "producción" },
+      },
+      rework: "rehacer",
+      agents: "Agentes",
+      shipped: "Entregado",
+      reworked: "Rehecho",
+      waiting: "Esperando revisión",
       caption:
-        "Con qué trabajo, dibujado como una constelación 16-QAM: la modulación que implementé en una FPGA en mi proyecto de fin de carrera. Cada nube es un símbolo recibido con ruido. Sube la SNR y se definen.",
+        "Una fábrica de agentes, simulada. Las especificaciones se planifican, las construyen agentes, las verifican pruebas y las revisa una persona. Añade agentes y mira dónde se acumula el trabajo: una línea va tan rápido como sus controles.",
     },
     now: {
       label: "Ahora",
-      kicker: "Fundador y único ingeniero",
-      title: ["inklan", "Menos pantalla. Más calle."],
-      body: [
-        "inklan te enseña qué hay cerca de ti, quién va, y te da un chat para que el plan salga. Es para quien quiere ampliar su círculo, y para las salas, clubes y asociaciones que juntan a la gente.",
-        "El equipo soy yo: la idea, el diseño, las apps de iOS y Android, el portal para organizaciones, los servidores y el buzón de soporte.",
+      title: "Dos productos en producción.",
+      projects: [
+        {
+          name: "inklan",
+          kicker: "Fundador",
+          since: "2026 –",
+          tagline: "Menos pantalla. Más calle.",
+          body: [
+            "Una app social para descubrir eventos, hacer planes y unirse a comunidades, disponible en iOS y Android, con un portal donde las organizaciones venden entradas.",
+            "La he diseñado y construido de punta a punta: el producto, las apps, el backend, la infraestructura y el buzón de soporte.",
+          ],
+          facts: [
+            ["Equipo", "1 persona"],
+            ["Productos", "App de iOS, app de Android, portal web"],
+            ["Lanzamiento", "8 países, 7 idiomas"],
+            ["Financiación", "Propia, 0 inversores"],
+            ["Privacidad", "Chats cifrados, sin anuncios, sin rastreadores"],
+          ],
+          hood: {
+            label: "Por dentro",
+            text: "Microservicios en .NET sobre Kubernetes, con PostgreSQL y RabbitMQ detrás, Angular y Capacitor delante, y Terraform y GitOps por debajo. Alojado en Europa.",
+          },
+          link: { label: "Visitar inklan.com", href: links.inklan },
+        },
+        {
+          name: "Minibar360",
+          kicker: "Ingeniero de software principal",
+          since: "2026 –",
+          tagline: "De un repositorio vacío a producción en unos dos meses.",
+          body: [
+            "Los huéspedes del hotel pagan el minibar desde el móvil, y quienes reponen las habitaciones trabajan en la misma plataforma.",
+            "Lo construí desde cero como desarrollador principal.",
+          ],
+          facts: [
+            ["Backend", "Microservicios en .NET 11"],
+            ["Frontend", "Angular"],
+            ["Pagos", "Stripe"],
+            ["IoT", "Un hub para sensores de puerta Zigbee"],
+            ["Plataforma", "Kubernetes con GitOps en Scaleway"],
+          ],
+          link: { label: "Visitar minibar360.com", href: links.minibar360 },
+        },
       ],
-      facts: [
-        ["Equipo", "1 persona"],
-        ["Productos", "App de iOS, app de Android, portal web"],
-        ["Lanzamiento", "8 países, 7 idiomas"],
-        ["Financiación", "Propia, 0 inversores"],
-        ["Privacidad", "Chats cifrados, sin anuncios, sin rastreadores"],
-        ["Datos abiertos", "Más de 100 agendas públicas en un solo sitio"],
+    },
+    factory: {
+      label: "Fábrica",
+      title: "Una fábrica de agentes es, sobre todo, arquitectura.",
+      intro:
+        "Una fábrica es lo que sale cuando los agentes dejan de ser una ventana de chat y pasan a ser una línea de producción: entran especificaciones escritas, los agentes planifican y construyen, y las pruebas y una persona deciden qué se entrega. Así construyo inklan y Minibar360.",
+      items: [
+        {
+          title: "La especificación es la interfaz",
+          text: "Cada cambio empieza como una propuesta escrita que agentes y personas pueden leer y discutir. Solo inklan tiene cerca de 300 archivadas, sobre 76 especificaciones vivas.",
+        },
+        {
+          title: "Un reglamento, todas las herramientas",
+          text: "Los estándares, las skills y los roles de los agentes viven en un solo sitio y los comparten Claude Code, Copilot, Codex, Cursor y Gemini. La línea no depende de un proveedor.",
+        },
+        {
+          title: "Controles antes que velocidad",
+          text: "Añadir agentes es lo fácil. Entre un agente y producción hay pruebas automáticas y una revisión humana, y diseñar esos controles es el trabajo de verdad.",
+        },
+        {
+          title: "El coste y el fallo se diseñan",
+          text: "Qué modelo hace qué tarea, cuánto puede gastar y qué pasa cuando se niega o no responde se decide en la arquitectura, y queda registrado.",
+        },
       ],
-      hood: {
-        label: "Por dentro",
-        text: "Microservicios en .NET sobre Kubernetes, con PostgreSQL y RabbitMQ detrás, Angular y Capacitor delante, y Terraform y GitOps por debajo. Alojado en Europa.",
-      },
-      link: "Visitar inklan.com",
     },
     experience: {
       label: "Experiencia",
       title: "Diez años con sistemas de otros en producción.",
       jobs: [
         {
-          years: "2021 –",
-          company: "atwork",
-          place: "Madrid · en remoto",
-          role: "Ingeniero full stack",
-          text: "Desarrollé un producto multitenant en todas sus capas: un backend en .NET con DDD y CQRS, un frontend en Angular con NgRx y nuestra propia librería de componentes, e infraestructura como código desplegada con pipelines de Azure.",
-          stack: [".NET", "Angular", "NgRx", "Cypress", "Azure", "Terraform"],
+          years: "2026 –",
+          company: "Oliver James",
+          place: "En remoto",
+          role: "Ingeniero de software, freelance",
+          text: "Un contrato de ingeniería como freelance, en paralelo a mis propios productos.",
+          stack: [],
+        },
+        {
+          years: "2022 – 2026",
+          company: "VavaCars",
+          place: "En remoto",
+          role: "Lead development engineer, antes ingeniero de software sénior",
+          text: "Cuatro años, de sénior a lead. Llevé varias aplicaciones empresariales a un monorepo con Nx, entregué aplicaciones web y móviles híbridas desde cero hasta producción, creé la librería de componentes que usa todo el ecosistema, y diseñé y operé microservicios en Kubernetes.",
+          stack: [".NET", "Azure", "Nx", "Kubernetes"],
+        },
+        {
+          years: "2021 – 2022",
+          company: "atwork.",
+          place: "Madrid, en remoto",
+          role: "Desarrollador full stack",
+          text: "Diseñé la estrategia de CI/CD y la infraestructura, y di forma a un backend en .NET 6 con DDD y CQRS, a un frontend en Angular organizado por funcionalidades, y a nuestra propia librería de componentes y sistema de diseño.",
+          stack: [".NET 6", "Angular", "Terraform", "Azure DevOps", "SpecFlow", "SonarQube"],
         },
         {
           years: "2021",
           company: "Daimler Group Services Madrid",
           place: "Madrid",
           role: "Ingeniero de software sénior",
-          text: "Responsable de la arquitectura y el desarrollo de una aplicación web dentro de eXtollo, la plataforma de big data de Daimler.",
-          stack: ["C#", ".NET Core", "Vue.js", "SQL", "SAFe"],
+          text: "Aplicaciones web para eXtollo, la plataforma de big data de Daimler.",
+          stack: [".NET Core", "Vue.js", "SAFe"],
         },
         {
           years: "2017 – 2021",
           company: "Visma Labs",
           place: "Madrid",
-          role: "Ingeniero de software y Scrum Master",
-          text: "Entré como ingeniero de QA automatizando pruebas de software de recursos humanos, pasé a desarrollo y acabé llevando el Scrum del equipo además de escribir su código.",
-          stack: ["C#", ".NET Core", "Angular", "Selenium", "SpecFlow", "Azure DevOps"],
+          role: "Ingeniero de software, antes ingeniero de QA",
+          text: "Empecé en QA, automatizando pruebas, y pasé a desarrollo: microservicios desplegados con pipelines en YAML y una de las primeras arquitecturas de micro-frontends.",
+          stack: [".NET Core", "Angular", "Azure DevOps", "Selenium", "JMeter", "SpecFlow"],
         },
         {
           years: "2016 – 2017",
           company: "EY",
           place: "Madrid",
-          role: "Consultor tecnológico",
-          text: "Mi primer trabajo al salir de la universidad: software empresarial sobre tecnología Microsoft.",
-          stack: ["C#", ".NET", "SQL Server"],
-        },
-        {
-          years: "2014 – 2015",
-          company: "Karlsruhe Institute of Technology",
-          place: "Karlsruhe, Alemania",
-          role: "Soporte de software de investigación",
-          text: "Di soporte a los códigos de simulación del Instituto de Física de Neutrones y Tecnología de Reactores mientras escribía mi proyecto de fin de carrera.",
-          stack: ["C++", "Fortran", "CMake"],
-        },
-      ],
-    },
-    approach: {
-      label: "Enfoque",
-      title: "Cómo me gusta trabajar.",
-      items: [
-        {
-          title: "Arquitectura con sentido común",
-          text: "Diseñar para la carga y el equipo que hay de verdad, y dejarlo fácil de cambiar cuando crezcan.",
-        },
-        {
-          title: "Automatizar lo repetitivo",
-          text: "Pipelines, pruebas e infraestructura como código. Las personas, a las decisiones que una máquina no puede tomar.",
-        },
-        {
-          title: "De punta a punta",
-          text: "Prefiero entender el camino completo, desde un toque en el móvil hasta una fila en la base de datos, que ser dueño de una sola capa.",
-        },
-        {
-          title: "Mejor juntos",
-          text: "La experiencia se nota en cuánto crece la gente que tienes alrededor. Busco equipos que no compiten consigo mismos.",
+          role: "Consultor de negocio",
+          text: "Desarrollo de software en .NET y modelado de bases de datos en SQL Server.",
+          stack: ["C#", "Visual Basic", "SQL Server"],
         },
       ],
     },
     background: {
       label: "Formación",
-      title: "De dónde viene todo.",
+      title: "Con qué trabajo, y de dónde viene.",
+      toolbox: {
+        label: "Herramientas",
+        items: [
+          ["Agentes", "Claude Code, Copilot, Codex, OpenSpec, MCP"],
+          ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
+          ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
+          ["Plataforma", "Azure, Kubernetes, Terraform, GitOps"],
+        ],
+      },
       education: {
         label: "Estudios",
         items: [
@@ -365,9 +473,9 @@ export const copy: Record<Lang, Copy> = {
           },
           {
             years: "2010 – 2016",
-            title: "Grado en Ingeniería de Telecomunicación",
-            place: "Universidad Carlos III de Madrid · grado bilingüe, inglés y español",
-            note: "Año de Erasmus en el Karlsruhe Institute of Technology. Proyecto: Efficient Implementation of a 16-QAM Transceiver System in a FPGA Platform.",
+            title: "Grado en Ingeniería en Tecnologías de Telecomunicación",
+            place: "Universidad Carlos III de Madrid",
+            note: "Año de Erasmus+ en ingeniería eléctrica y tecnologías de la información en el Karlsruhe Institute of Technology.",
           },
         ],
       },
@@ -387,12 +495,11 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contacto",
       title: ["Di ", "hola."],
-      body: "LinkedIn es la forma más rápida de dar conmigo. El código que puedo enseñar está en GitHub.",
+      body: "Sé trabajar por mi cuenta, pero siempre es mejor juntos. LinkedIn es la forma más rápida de dar conmigo.",
       linkedin: "Escríbeme por LinkedIn",
       github: "GitHub",
     },
     footer: {
-      gray: "Las secciones van numeradas en código Gray, como los símbolos de arriba: cada una difiere de la anterior en un solo bit.",
       privacy: "Sin cookies, sin analítica, sin nada cargado desde otros sitios.",
       built: "Compuesto en Fraunces e IBM Plex Mono. Hecho con Astro en el sur de España.",
     },
