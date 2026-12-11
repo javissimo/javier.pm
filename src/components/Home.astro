@@ -17,7 +17,6 @@ const year = new Date().getFullYear();
   <a class="top__name" href={home}>Javier Peralta Muñoz</a>
   <nav class="top__nav" aria-label={lang === "es" ? "Secciones" : "Sections"}>
     <a href="#now">{t.nav.now}</a>
-    <a href="#factory">{t.nav.factory}</a>
     <a href="#experience">{t.nav.experience}</a>
     <a href="#background">{t.nav.background}</a>
     <a href="#contact">{t.nav.contact}</a>
@@ -60,24 +59,6 @@ const year = new Date().getFullYear();
     </div>
     <div class="sheets">
       {t.now.projects.map((project) => <Showcase project={project} />)}
-    </div>
-  </section>
-
-  <section class="sec" id="factory" aria-labelledby="factory-title">
-    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.factory.label}</p>
-    <div class="sec__body">
-      <h2 id="factory-title" class="sec__title">{t.factory.title}</h2>
-      <ol class="principles">
-        {
-          t.factory.items.map((item) => (
-            <li>
-              <span class="principles__station">{t.figure.stations[item.station].name}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))
-        }
-      </ol>
     </div>
   </section>
 

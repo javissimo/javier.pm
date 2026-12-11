@@ -43,7 +43,7 @@ interface Job {
 
 interface Copy {
   meta: { title: string; description: string };
-  nav: { now: string; factory: string; experience: string; background: string; contact: string };
+  nav: { now: string; experience: string; background: string; contact: string };
   skip: string;
   themeToggle: string;
   otherLang: { label: string; name: string; href: string };
@@ -66,12 +66,6 @@ interface Copy {
     caption: string;
   };
   now: { label: string; title: string; projects: Project[] };
-  // Each principle is tagged with the station of the hero figure it is about.
-  factory: {
-    label: string;
-    title: string;
-    items: { station: "spec" | "plan" | "build" | "verify"; title: string; text: string }[];
-  };
   experience: { label: string; title: string; jobs: Job[] };
   background: {
     label: string;
@@ -91,7 +85,7 @@ export const copy: Record<Lang, Copy> = {
       description:
         "Software engineer. Scalable .NET, Azure and Angular architectures, and the AI agent factories that build them.",
     },
-    nav: { now: "Now", factory: "Factory", experience: "Experience", background: "Background", contact: "Contact" },
+    nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
     themeToggle: "Switch between light and dark",
     otherLang: { label: "ES", name: "Versión en español", href: "/es/" },
@@ -164,19 +158,9 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    factory: {
-      label: "Factory",
-      title: "An agent factory is mostly architecture.",
-      items: [
-        { station: "spec", title: "Specs are the interface", text: "Every change starts as a written proposal." },
-        { station: "plan", title: "Cost and failure, by design", text: "Which model, what budget, what if it fails." },
-        { station: "build", title: "One rulebook, every tool", text: "Claude Code, Copilot, Codex, Cursor, Gemini." },
-        { station: "verify", title: "Gates before speed", text: "Tests and a person decide what ships." },
-      ],
-    },
     experience: {
       label: "Experience",
-      title: "Ten years building other people’s software.",
+      title: "More than ten years building software.",
       jobs: [
         {
           years: "2026 –",
@@ -269,7 +253,7 @@ export const copy: Record<Lang, Copy> = {
       description:
         "Ingeniero de software. Arquitecturas escalables en .NET, Azure y Angular, y las fábricas de agentes de IA que las construyen.",
     },
-    nav: { now: "Ahora", factory: "Fábrica", experience: "Experiencia", background: "Formación", contact: "Contacto" },
+    nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
     otherLang: { label: "EN", name: "English version", href: "/" },
@@ -342,31 +326,9 @@ export const copy: Record<Lang, Copy> = {
         },
       ],
     },
-    factory: {
-      label: "Fábrica",
-      title: "Una fábrica de agentes es, sobre todo, arquitectura.",
-      items: [
-        {
-          station: "spec",
-          title: "La especificación es la interfaz",
-          text: "Cada cambio empieza como una propuesta escrita.",
-        },
-        { station: "plan", title: "Coste y fallo, por diseño", text: "Qué modelo, qué presupuesto, qué pasa si falla." },
-        {
-          station: "build",
-          title: "Un reglamento, todas las herramientas",
-          text: "Claude Code, Copilot, Codex, Cursor, Gemini.",
-        },
-        {
-          station: "verify",
-          title: "Controles antes que velocidad",
-          text: "Las pruebas y una persona deciden qué se entrega.",
-        },
-      ],
-    },
     experience: {
       label: "Experiencia",
-      title: "Diez años haciendo el software de otros.",
+      title: "Más de diez años construyendo software.",
       jobs: [
         {
           years: "2026 –",

@@ -198,9 +198,10 @@ main {
 }
 .top__name {
   font-family: var(--serif);
-  font-size: 1.15rem;
+  font-size: clamp(1.4rem, 1.15rem + 1.1vw, 2rem);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-decoration: none;
   margin-right: auto;
 }
@@ -854,52 +855,6 @@ h1 em {
 .job__place {
   color: var(--ink-2);
   font-size: 0.9rem;
-}
-
-/* Factory */
-.principles {
-  display: grid;
-  gap: 0;
-  border-top: 1px solid var(--rule);
-}
-@media (min-width: 46rem) {
-  .principles {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.principles li {
-  padding: 1.7rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-@media (min-width: 46rem) {
-  .principles li:nth-child(odd) {
-    padding-right: 2.5rem;
-    border-right: 1px solid var(--rule);
-  }
-  .principles li:nth-child(even) {
-    padding-left: 2.5rem;
-  }
-}
-.principles__station {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--ink);
-  text-transform: uppercase;
-  color: var(--ink);
-  font: 500 0.72rem var(--mono);
-  letter-spacing: 0.09em;
-}
-.principles h3 {
-  margin: 0.5rem 0 0.5rem;
-  font-family: var(--serif);
-  font-size: 1.55rem;
-  font-weight: 450;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-.principles p {
-  max-width: 30rem;
-  color: var(--ink-2);
 }
 
 /* Background */
