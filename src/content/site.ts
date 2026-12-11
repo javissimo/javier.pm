@@ -92,7 +92,7 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
       headline: ["Architecture for the ", "agent", " era."],
-      lede: "I’m Javier. I design enterprise software in .NET and Angular, and the agent factories that build it.",
+      lede: "I’m Javier. I design enterprise software and the agent factories that build it.",
       ctaWork: "What I’m building",
       ctaContact: "Say hello",
     },
@@ -260,7 +260,7 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
       headline: ["Arquitectura para la era de los ", "agentes", "."],
-      lede: "Soy Javier. Diseño software empresarial en .NET y Angular, y las fábricas de agentes que lo construyen.",
+      lede: "Soy Javier. Diseño software empresarial y las fábricas de agentes que lo construyen.",
       ctaWork: "En qué estoy trabajando",
       ctaContact: "Di hola",
     },
