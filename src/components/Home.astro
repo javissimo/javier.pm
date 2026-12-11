@@ -1,5 +1,6 @@
 ---
 import Factory from "./Factory.astro";
+import Showcase from "./Showcase.astro";
 import { copy, links, url, type Lang } from "../content/site";
 
 interface Props {
@@ -54,65 +55,25 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="sec" id="now" aria-labelledby="now-title">
-    <p class="sec__tag"><span class="sec__code">01</span> {t.now.label}</p>
+    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.now.label}</p>
     <div class="sec__body">
       <h2 id="now-title" class="sec__title">{t.now.title}</h2>
-      <div class="sheets">
-        {
-          t.now.projects.map((project) => (
-            <article class="sheet">
-              <p class="sheet__strip">
-                <span>{project.kicker}</span>
-                <span>{project.since}</span>
-              </p>
-              <div class="sheet__main">
-                <h3 class="sheet__title">
-                  <span class="sheet__name">{project.name}</span>
-                  <span class="sheet__tagline">{project.tagline}</span>
-                </h3>
-                {project.body.map((p) => (
-                  <p>{p}</p>
-                ))}
-                <p>
-                  <a class="btn btn--solid" href={project.link.href} rel="noopener">
-                    {project.link.label} <span aria-hidden="true">↗</span>
-                  </a>
-                </p>
-              </div>
-              <div class="sheet__side">
-                <dl class="facts">
-                  {project.facts.map(([key, value]) => (
-                    <div>
-                      <dt>{key}</dt>
-                      <dd>{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                {project.hood && (
-                  <p class="sheet__hood">
-                    <span class="label">{project.hood.label}</span> {project.hood.text}
-                  </p>
-                )}
-              </div>
-            </article>
-          ))
-        }
-      </div>
+    </div>
+    <div class="sheets">
+      {t.now.projects.map((project) => <Showcase project={project} />)}
     </div>
   </section>
 
   <section class="sec" id="factory" aria-labelledby="factory-title">
-    <p class="sec__tag"><span class="sec__code">02</span> {t.factory.label}</p>
+    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.factory.label}</p>
     <div class="sec__body">
       <h2 id="factory-title" class="sec__title">{t.factory.title}</h2>
       <p class="sec__intro">{t.factory.intro}</p>
       <ol class="principles">
         {
-          t.factory.items.map((item, i) => (
+          t.factory.items.map((item) => (
             <li>
-              <span class="principles__n" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+              <span class="principles__station">{t.figure.stations[item.station].name}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </li>
@@ -123,7 +84,7 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="sec" id="experience" aria-labelledby="experience-title">
-    <p class="sec__tag"><span class="sec__code">03</span> {t.experience.label}</p>
+    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.experience.label}</p>
     <div class="sec__body">
       <h2 id="experience-title" class="sec__title">{t.experience.title}</h2>
       <ol class="jobs">
@@ -154,7 +115,7 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="sec" id="background" aria-labelledby="background-title">
-    <p class="sec__tag"><span class="sec__code">04</span> {t.background.label}</p>
+    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.background.label}</p>
     <div class="sec__body">
       <h2 id="background-title" class="sec__title">{t.background.title}</h2>
       <div class="toolbox">
@@ -208,7 +169,7 @@ const year = new Date().getFullYear();
   </section>
 
   <section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
-    <p class="sec__tag"><span class="sec__code">05</span> {t.contact.label}</p>
+    <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.contact.label}</p>
     <div class="sec__body">
       <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
       <p class="contact__body">{t.contact.body}</p>

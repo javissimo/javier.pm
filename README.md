@@ -16,6 +16,7 @@ pnpm run build     # static output in dist/
 | Every word on the page, both languages | `src/content/site.ts` |
 | Page structure | `src/components/Home.astro` |
 | The agent factory figure in the hero (diagram and simulation) | `src/components/Factory.astro` |
+| The two product showcases (markup) and their screens, logos | `src/components/Showcase.astro`, `src/assets/showcase/` |
 | Colours, type and layout | `src/styles/global.css` |
 | Head, metadata and the theme switch | `src/layouts/Base.astro` |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
@@ -30,6 +31,14 @@ There is one reviewer, so past three or so agents the work piles up in front of 
 figure. The constants are at the top of the script. With `prefers-reduced-motion` the figure is a still image of the
 line after it has run for a while, redrawn when the slider moves.
 
+## The showcases
+
+inklan and Minibar360 are each shown in their own design: the product's colours, typefaces, logo, headline and
+real screens, inside this site's frame. The values are set as custom properties on `.case--inklan` and
+`.case--minibar360` in `global.css` and stay the same in light and dark. The screens are copies of files from the
+products' repositories (inklan's website screens; Minibar360's reception console and installer app), resized at
+build time by Astro. Logos, screens and headlines belong to their products.
+
 ## Theme
 
 Every colour is a `light-dark()` pair in `:root`, so the theme is the `color-scheme` property alone. The page
@@ -38,8 +47,9 @@ thing the site stores.
 
 ## Fonts
 
-Fraunces, Instrument Sans and IBM Plex Mono, latin subsets, served from `src/assets/fonts` under the SIL Open Font
-License (the licence texts are beside the files).
+Fraunces, Instrument Sans and IBM Plex Mono for the site; Space Grotesk and Plus Jakarta Sans (inklan) and Inter
+(Minibar360) inside the showcases. Latin subsets, served from `src/assets/fonts`, all under the SIL Open Font
+License.
 
 ## Deploy
 

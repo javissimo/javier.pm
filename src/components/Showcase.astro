@@ -1,0 +1,106 @@
+---
+// One product, shown in its own design: its colours, typefaces, logo and real screens.
+// The strip above and the note below stay in this site's style, like a specimen pinned to the page.
+import { Image } from "astro:assets";
+import type { Project } from "../content/site";
+
+import inklanLogo from "../assets/showcase/inklan/logo.svg?url";
+import inklanMap from "../assets/showcase/inklan/explore-map.webp";
+import inklanPlan from "../assets/showcase/inklan/plan-detail.webp";
+import inklanChat from "../assets/showcase/inklan/plan-chat.webp";
+import minibarLogo from "../assets/showcase/minibar360/logo.png";
+import minibarConsole from "../assets/showcase/minibar360/console-pending-charges.png";
+import minibarSensors from "../assets/showcase/minibar360/door-sensors.png";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const phone = { widths: [240, 480], sizes: "(min-width: 58rem) 230px, 40vw" };
+---
+
+<article class={`case case--${project.id}`}>
+  <p class="case__strip">
+    <span>{project.kicker}</span>
+    <span>{project.since}</span>
+  </p>
+
+  <div class="case__stage">
+    <div class="case__text">
+      <h3 class="case__brand">
+        {
+          project.id === "inklan" ? (
+            <img src={inklanLogo} width="40" height="40" alt="" />
+          ) : (
+            <Image src={minibarLogo} width={40} height={40} densities={[1, 2]} alt="" />
+          )
+        }
+        <span>{project.name}</span>
+      </h3>
+      <p class="case__eyebrow">{project.eyebrow}</p>
+      <p class="case__tagline">
+        {project.tagline.map((line) => <span>{line}</span>)}
+      </p>
+      {project.body.map((p) => <p class="case__body">{p}</p>)}
+      <dl class="case__facts">
+        {
+          project.facts.map(([key, value]) => (
+            <div>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p>
+        <a class="case__cta" href={project.link.href} rel="noopener">
+          {project.link.label} <span aria-hidden="true">↗</span>
+        </a>
+      </p>
+    </div>
+
+    {
+      project.id === "inklan" ? (
+        <div class="case__shots phones">
+          <figure class="phone phone--left">
+            <Image src={inklanPlan} alt={project.shots[0]} {...phone} />
+          </figure>
+          <figure class="phone phone--mid">
+            <Image src={inklanMap} alt={project.shots[1]} {...phone} />
+          </figure>
+          <figure class="phone phone--right">
+            <Image src={inklanChat} alt={project.shots[2]} {...phone} />
+          </figure>
+        </div>
+      ) : (
+        <div class="case__shots desk">
+          <figure class="browser">
+            <span class="browser__bar" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <Image
+              src={minibarConsole}
+              alt={project.shots[0]}
+              widths={[768]}
+              sizes="(min-width: 58rem) 560px, 86vw"
+            />
+          </figure>
+          <figure class="phone phone--light">
+            <Image src={minibarSensors} alt={project.shots[1]} {...phone} />
+          </figure>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    project.hood && (
+      <p class="case__hood">
+        <span class="label">{project.hood.label}</span> {project.hood.text}
+      </p>
+    )
+  }
+</article>

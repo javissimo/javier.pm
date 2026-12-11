@@ -17,15 +17,20 @@ interface Station {
   sub: string;
 }
 
-interface Project {
+export interface Project {
+  id: "inklan" | "minibar360";
   name: string;
   kicker: string;
   since: string;
-  tagline: string;
+  // The product's own overline and headline, as on its website.
+  eyebrow: string;
+  tagline: string[];
   body: string[];
   facts: [string, string][];
   hood?: { label: string; text: string };
   link: { label: string; href: string };
+  // Alternative text for the screens shown, in the order Showcase.astro places them.
+  shots: string[];
 }
 
 interface Job {
@@ -63,7 +68,13 @@ interface Copy {
     caption: string;
   };
   now: { label: string; title: string; projects: Project[] };
-  factory: { label: string; title: string; intro: string; items: { title: string; text: string }[] };
+  // Each principle is tagged with the station of the hero figure it is about.
+  factory: {
+    label: string;
+    title: string;
+    intro: string;
+    items: { station: "spec" | "plan" | "build" | "verify"; title: string; text: string }[];
+  };
   experience: { label: string; title: string; jobs: Job[] };
   background: {
     label: string;
@@ -91,11 +102,11 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Software engineer", "Agents and architecture", "Southern Spain"],
       headline: ["Architecture for the ", "agent", " era."],
-      lede: "I’m Javier. For more than ten years I have designed .NET, Azure and Angular systems that hold up in production. Now I also design the agent factories that build them: specs in, reviewed software out.",
+      lede: "I’m Javier. For more than ten years I have designed the architecture of enterprise software, from the .NET services at the back to the Angular apps at the front. Now I also design the agent factories that build it: specs in, reviewed software out.",
       aside:
         "Agents can write the code. The architecture, the gates and the costs are still a person’s job.",
       ctaWork: "What I’m building",
-      ctaContact: "Get in touch",
+      ctaContact: "Say hello",
     },
     figure: {
       alt: "Diagram of an agent factory: a spec is planned, built by agents, verified by tests, reviewed by a person and shipped. Work that fails verification goes back to the agents.",
@@ -117,13 +128,20 @@ export const copy: Record<Lang, Copy> = {
     },
     now: {
       label: "Now",
-      title: "Two products in production.",
+      title: "Two products you can use today.",
       projects: [
         {
+          id: "inklan",
           name: "inklan",
           kicker: "Founder",
           since: "2026 –",
-          tagline: "Less scrolling. More going out.",
+          eyebrow: "Plans · People · Places",
+          tagline: ["Less scrolling.", "More going out."],
+          shots: [
+            "inklan app: a plan for an evening of rooftop jazz, with who is hosting and who is going",
+            "inklan app: a map of the events around Barcelona",
+            "inklan app: the group chat of a plan",
+          ],
           body: [
             "A social app for discovering events, making plans and joining communities, live on iOS and Android, with a portal where organizations sell tickets.",
             "I designed and built it end to end: the product, the apps, the backend, the infrastructure and the support inbox.",
@@ -142,13 +160,19 @@ export const copy: Record<Lang, Copy> = {
           link: { label: "Visit inklan.com", href: links.inklan },
         },
         {
+          id: "minibar360",
           name: "Minibar360",
           kicker: "Lead software engineer",
           since: "2026 –",
-          tagline: "From an empty repository to production in about two months.",
+          eyebrow: "Full-service minibar outsourcing",
+          tagline: ["Full-service minibar", "outsourcing for hotels."],
+          shots: [
+            "Minibar360 reception console: the rooms with minibar charges still to collect",
+            "Minibar360 installer app: the door sensors of each room, by floor",
+          ],
           body: [
-            "Hotel guests pay for the minibar from their phone, and the people who restock the rooms work from the same platform.",
-            "I built it from scratch as principal developer.",
+            "Hotel guests pay for the minibar from their phone. Reception, the people who restock the rooms and the installers of the door sensors work from the same platform.",
+            "I built it from scratch as principal developer and took it to production in about two months.",
           ],
           facts: [
             ["Backend", ".NET 11 microservices"],
@@ -168,26 +192,30 @@ export const copy: Record<Lang, Copy> = {
         "A factory is what you get when agents stop being a chat window and become a production line: written specs go in, agents plan and build, and tests and a person decide what ships. It is how I build inklan and Minibar360.",
       items: [
         {
+          station: "spec",
           title: "Specs are the interface",
           text: "Every change starts as a written proposal that agents and people can both read and argue with. inklan alone has close to 300 of them archived, against 76 living specs.",
         },
         {
+          station: "plan",
+          title: "Cost and failure are design inputs",
+          text: "Which model does which task, what it may spend, and what happens when it refuses or times out are decided in the architecture, and recorded.",
+        },
+        {
+          station: "build",
           title: "One rulebook, every tool",
           text: "Standards, skills and agent roles live in one place and are shared by Claude Code, Copilot, Codex, Cursor and Gemini. The line does not depend on one vendor.",
         },
         {
+          station: "verify",
           title: "Gates before speed",
           text: "Adding agents is the easy part. Automated tests and a human review sit between an agent and production, and designing those gates is the real work.",
-        },
-        {
-          title: "Cost and failure are design inputs",
-          text: "Which model does which task, what it may spend, and what happens when it refuses or times out are decided in the architecture, and recorded.",
         },
       ],
     },
     experience: {
       label: "Experience",
-      title: "Ten years of other people’s production systems.",
+      title: "Ten years building other people’s software.",
       jobs: [
         {
           years: "2026 –",
@@ -306,11 +334,11 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura", "Sur de España"],
       headline: ["Arquitectura para la era de los ", "agentes", "."],
-      lede: "Soy Javier. Llevo más de diez años diseñando sistemas en .NET, Azure y Angular que aguantan en producción. Ahora también diseño las fábricas de agentes que los construyen: entran especificaciones, sale software revisado.",
+      lede: "Soy Javier. Llevo más de diez años diseñando la arquitectura de software empresarial, desde los servicios en .NET del backend hasta las apps en Angular del frontend. Ahora también diseño las fábricas de agentes que lo construyen: entran especificaciones, sale software revisado.",
       aside:
         "Los agentes pueden escribir el código. La arquitectura, los controles y los costes siguen siendo cosa de una persona.",
       ctaWork: "En qué estoy trabajando",
-      ctaContact: "Escríbeme",
+      ctaContact: "Di hola",
     },
     figure: {
       alt: "Diagrama de una fábrica de agentes: una especificación se planifica, la construyen agentes, la verifican pruebas, la revisa una persona y se entrega. Lo que no pasa la verificación vuelve a los agentes.",
@@ -332,13 +360,20 @@ export const copy: Record<Lang, Copy> = {
     },
     now: {
       label: "Ahora",
-      title: "Dos productos en producción.",
+      title: "Dos productos que ya se pueden usar.",
       projects: [
         {
+          id: "inklan",
           name: "inklan",
           kicker: "Fundador",
           since: "2026 –",
-          tagline: "Menos pantalla. Más calle.",
+          eyebrow: "Planes · Gente · Lugares",
+          tagline: ["Menos pantalla.", "Más calle."],
+          shots: [
+            "App de inklan: un plan para una noche de jazz en una azotea, con quién lo organiza y quién va",
+            "App de inklan: un mapa de los eventos cerca de Barcelona",
+            "App de inklan: el chat de grupo de un plan",
+          ],
           body: [
             "Una app social para descubrir eventos, hacer planes y unirse a comunidades, disponible en iOS y Android, con un portal donde las organizaciones venden entradas.",
             "La he diseñado y construido de punta a punta: el producto, las apps, el backend, la infraestructura y el buzón de soporte.",
@@ -357,13 +392,19 @@ export const copy: Record<Lang, Copy> = {
           link: { label: "Visitar inklan.com", href: links.inklan },
         },
         {
+          id: "minibar360",
           name: "Minibar360",
           kicker: "Ingeniero de software principal",
           since: "2026 –",
-          tagline: "De un repositorio vacío a producción en unos dos meses.",
+          eyebrow: "Externalización integral del minibar",
+          tagline: ["Externalización integral", "del minibar para hoteles."],
+          shots: [
+            "Consola de recepción de Minibar360: las habitaciones con cargos de minibar pendientes de cobro",
+            "App de instalación de Minibar360: los sensores de puerta de cada habitación, por planta",
+          ],
           body: [
-            "Los huéspedes del hotel pagan el minibar desde el móvil, y quienes reponen las habitaciones trabajan en la misma plataforma.",
-            "Lo construí desde cero como desarrollador principal.",
+            "Los huéspedes del hotel pagan el minibar desde el móvil. Recepción, quienes reponen las habitaciones y quienes instalan los sensores de puerta trabajan en la misma plataforma.",
+            "Lo construí desde cero como desarrollador principal y lo llevé a producción en unos dos meses.",
           ],
           facts: [
             ["Backend", "Microservicios en .NET 11"],
@@ -383,26 +424,30 @@ export const copy: Record<Lang, Copy> = {
         "Una fábrica es lo que sale cuando los agentes dejan de ser una ventana de chat y pasan a ser una línea de producción: entran especificaciones escritas, los agentes planifican y construyen, y las pruebas y una persona deciden qué se entrega. Así construyo inklan y Minibar360.",
       items: [
         {
+          station: "spec",
           title: "La especificación es la interfaz",
           text: "Cada cambio empieza como una propuesta escrita que agentes y personas pueden leer y discutir. Solo inklan tiene cerca de 300 archivadas, sobre 76 especificaciones vivas.",
         },
         {
+          station: "plan",
+          title: "El coste y el fallo se diseñan",
+          text: "Qué modelo hace qué tarea, cuánto puede gastar y qué pasa cuando se niega o no responde se decide en la arquitectura, y queda registrado.",
+        },
+        {
+          station: "build",
           title: "Un reglamento, todas las herramientas",
           text: "Los estándares, las skills y los roles de los agentes viven en un solo sitio y los comparten Claude Code, Copilot, Codex, Cursor y Gemini. La línea no depende de un proveedor.",
         },
         {
+          station: "verify",
           title: "Controles antes que velocidad",
           text: "Añadir agentes es lo fácil. Entre un agente y producción hay pruebas automáticas y una revisión humana, y diseñar esos controles es el trabajo de verdad.",
-        },
-        {
-          title: "El coste y el fallo se diseñan",
-          text: "Qué modelo hace qué tarea, cuánto puede gastar y qué pasa cuando se niega o no responde se decide en la arquitectura, y queda registrado.",
         },
       ],
     },
     experience: {
       label: "Experiencia",
-      title: "Diez años con sistemas de otros en producción.",
+      title: "Diez años haciendo el software de otros.",
       jobs: [
         {
           years: "2026 –",
