@@ -1,0 +1,19 @@
+{
+  "name": "javier.pm",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "og": "./scripts/og.sh"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

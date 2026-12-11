@@ -1,0 +1,207 @@
+---
+import Constellation from "./Constellation.astro";
+import { copy, links, type Lang } from "../content/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const home = lang === "es" ? "/es/" : "/";
+
+// Section numbers in 3-bit Gray code; the four principles use the 2-bit one.
+const code = { now: "000", experience: "001", approach: "011", background: "010", contact: "110" };
+const gray2 = ["00", "01", "11", "10"];
+const year = new Date().getFullYear();
+---
+
+<header class="top">
+  <a class="top__name" href={home}>Javier Peralta Muñoz</a>
+  <nav class="top__nav" aria-label={lang === "es" ? "Secciones" : "Sections"}>
+    <a href="#now">{t.nav.now}</a>
+    <a href="#experience">{t.nav.experience}</a>
+    <a href="#approach">{t.nav.approach}</a>
+    <a href="#background">{t.nav.background}</a>
+    <a href="#contact">{t.nav.contact}</a>
+  </nav>
+  <div class="top__tools">
+    <a class="top__lang" href={t.otherLang.href} hreflang={lang === "es" ? "en" : "es"} aria-label={t.otherLang.name}>
+      {t.otherLang.label}
+    </a>
+    <button class="top__theme" type="button" data-theme-toggle aria-label={t.themeToggle} title={t.themeToggle}>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero__text">
+      <p class="overline">
+        {t.hero.overline.map((item) => <span>{item}</span>)}
+      </p>
+      <h1>
+        {t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}
+      </h1>
+      <p class="hero__lede">{t.hero.lede[0]}</p>
+      <p class="hero__aside">{t.hero.lede[1]}</p>
+      <p class="hero__cta">
+        <a class="btn btn--solid" href="#now">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="#contact">{t.hero.ctaContact}</a>
+      </p>
+    </div>
+    <Constellation lang={lang} />
+  </section>
+
+  <section class="sec" id="now" aria-labelledby="now-title">
+    <p class="sec__tag"><span class="sec__code">{code.now}</span> {t.now.label}</p>
+    <div class="sec__body">
+      <article class="sheet">
+        <p class="sheet__strip">
+          <span>{t.now.kicker}</span>
+          <span>2025 –</span>
+        </p>
+        <div class="sheet__main">
+          <h2 id="now-title" class="sheet__title">
+            <span class="sheet__name">{t.now.title[0]}</span>
+            <span class="sheet__tagline">{t.now.title[1]}</span>
+          </h2>
+          {t.now.body.map((p) => <p>{p}</p>)}
+          <p>
+            <a class="btn btn--solid" href={links.inklan} rel="noopener">
+              {t.now.link} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </div>
+        <div class="sheet__side">
+          <dl class="facts">
+            {
+              t.now.facts.map(([key, value]) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="sheet__hood"><span class="label">{t.now.hood.label}</span> {t.now.hood.text}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="experience-title">
+    <p class="sec__tag"><span class="sec__code">{code.experience}</span> {t.experience.label}</p>
+    <div class="sec__body">
+      <h2 id="experience-title" class="sec__title">{t.experience.title}</h2>
+      <ol class="jobs">
+        {
+          t.experience.jobs.map((job) => (
+            <li class="job">
+              <p class="job__years">{job.years}</p>
+              <div class="job__who">
+                <h3>{job.company}</h3>
+                <p class="job__role">{job.role}</p>
+                <p class="job__place">{job.place}</p>
+              </div>
+              <div class="job__what">
+                <p>{job.text}</p>
+                <ul class="tags">
+                  {job.stack.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="approach" aria-labelledby="approach-title">
+    <p class="sec__tag"><span class="sec__code">{code.approach}</span> {t.approach.label}</p>
+    <div class="sec__body">
+      <h2 id="approach-title" class="sec__title">{t.approach.title}</h2>
+      <ol class="principles">
+        {
+          t.approach.items.map((item, i) => (
+            <li>
+              <span class="principles__bits" aria-hidden="true">
+                {gray2[i]}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="background" aria-labelledby="background-title">
+    <p class="sec__tag"><span class="sec__code">{code.background}</span> {t.background.label}</p>
+    <div class="sec__body">
+      <h2 id="background-title" class="sec__title">{t.background.title}</h2>
+      <div class="bg">
+        <div class="bg__edu">
+          <h3 class="label">{t.background.education.label}</h3>
+          <ul class="edu">
+            {
+              t.background.education.items.map((item) => (
+                <li>
+                  <p class="edu__years">{item.years}</p>
+                  <div>
+                    <p class="edu__title">{item.title}</p>
+                    <p class="edu__place">{item.place}</p>
+                    {item.note && <p class="edu__note">{item.note}</p>}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="bg__side">
+          <h3 class="label">{t.background.languages.label}</h3>
+          <dl class="facts facts--plain">
+            {
+              t.background.languages.items.map(([key, value]) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <h3 class="label">{t.background.offline.label}</h3>
+          <p>{t.background.offline.text}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
+    <p class="sec__tag"><span class="sec__code">{code.contact}</span> {t.contact.label}</p>
+    <div class="sec__body">
+      <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
+      <p class="contact__body">{t.contact.body}</p>
+      <p class="hero__cta">
+        <a class="btn btn--solid" href={links.linkedin} rel="me noopener">
+          {t.contact.linkedin} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn" href={links.github} rel="me noopener">{t.contact.github} <span aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>{t.footer.gray}</p>
+  <p>{t.footer.privacy}</p>
+  <p class="foot__end">
+    <span>© {year} Javier Peralta Muñoz</span>
+    <span>{t.footer.built}</span>
+  </p>
+</footer>
