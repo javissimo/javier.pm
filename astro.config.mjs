@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 
-// The deploy workflow passes the address GitHub Pages serves the site at: https://javier.pm at the root once the
-// custom domain is attached, and the repository's own github.io path until then. Locally it is javier.pm's root.
+// Served at the root of javier.pm. To build for another address (a preview under a path, say), set SITE_ORIGIN and
+// BASE_PATH: internal links go through url() in src/content/site.ts, so they follow the base.
 export default defineConfig({
   site: process.env.SITE_ORIGIN || "https://javier.pm",
   base: process.env.BASE_PATH || "/",
