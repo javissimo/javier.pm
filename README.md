@@ -21,6 +21,7 @@ pnpm run build     # static output in dist/
 | Head, metadata and the theme switch | `src/layouts/Base.astro` |
 | Search and AI crawlers: `robots.txt`, `sitemap.xml`, `llms.txt` (built from the content) | `src/pages/*.ts` |
 | Structured data (WebSite, ProfilePage, Person) and meta tags | `src/layouts/Base.astro` |
+| The portrait in Contact, a 1-bit dither | `src/assets/portrait/hello.png`, made by `scripts/portrait/make.sh` from a photo kept out of the repository |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
 
 ## The figure

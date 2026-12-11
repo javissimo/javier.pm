@@ -1,6 +1,8 @@
 ---
 import Factory from "./Factory.astro";
 import Showcase from "./Showcase.astro";
+// The portrait is a 1-bit dither, one image pixel per dot: it is used as it is, never resampled.
+import portrait from "../assets/portrait/hello.png?url";
 import { copy, links, url, type Lang } from "../content/site";
 
 interface Props {
@@ -139,7 +141,7 @@ const year = new Date().getFullYear();
 
   <section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
     <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.contact.label}</p>
-    <div class="sec__body">
+    <div class="sec__body contact">
       <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
       <p class="contact__body">{t.contact.body}</p>
       <p class="hero__cta">
@@ -148,6 +150,9 @@ const year = new Date().getFullYear();
         </a>
         <a class="btn" href={links.github} rel="me noopener">{t.contact.github} <span aria-hidden="true">↗</span></a>
       </p>
+      <figure class="portrait">
+        <img src={portrait} alt={t.contact.portrait} width="280" height="280" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </section>
 </main>

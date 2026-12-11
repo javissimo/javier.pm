@@ -80,7 +80,14 @@ interface Copy {
     languages: { label: string; items: [string, string][] };
     offline: { label: string; text: string };
   };
-  contact: { label: string; title: [string, string]; body: string; linkedin: string; github: string };
+  contact: {
+    label: string;
+    title: [string, string];
+    body: string;
+    linkedin: string;
+    github: string;
+    portrait: string;
+  };
 }
 
 export const copy: Record<Lang, Copy> = {
@@ -254,6 +261,7 @@ export const copy: Record<Lang, Copy> = {
       body: "LinkedIn is the quickest way to reach me.",
       linkedin: "Message me on LinkedIn",
       github: "GitHub",
+      portrait: "Javier smiling on a mountain trail, giving a thumbs-up",
     },
   },
 
@@ -427,6 +435,7 @@ export const copy: Record<Lang, Copy> = {
       body: "LinkedIn es la forma más rápida de dar conmigo.",
       linkedin: "Escríbeme por LinkedIn",
       github: "GitHub",
+      portrait: "Javier sonriendo en un sendero de montaña, con el pulgar hacia arriba",
     },
   },
 };

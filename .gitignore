@@ -5,3 +5,5 @@ dist/
 .env*
 shots/
 !.env.example
+scripts/portrait/source.jpg
+scripts/portrait/mask.png

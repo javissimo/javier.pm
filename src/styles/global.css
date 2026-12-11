@@ -929,6 +929,36 @@ h1 em {
 }
 
 /* Contact */
+.contact {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 4rem);
+}
+@media (min-width: 52rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+    align-items: center;
+  }
+  .contact .portrait {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
+  }
+}
+/* A 1-bit dither of a photo. The dots are black on white, multiplied onto the frame, which is paper by day and a
+   cream panel by night, so the picture stays a positive in both themes. */
+.portrait {
+  width: min(21rem, 100%);
+  margin-top: 2.5rem;
+  border: 1px solid var(--ink);
+  background: light-dark(var(--paper), #ece6d8);
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  mix-blend-mode: multiply;
+}
 .contact__title {
   font-family: var(--serif);
   font-size: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
