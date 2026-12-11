@@ -42,7 +42,7 @@ const phone = { widths: [240, 480], sizes: "(min-width: 58rem) 230px, 40vw" };
       <p class="case__tagline">
         {project.tagline.map((line) => <span>{line}</span>)}
       </p>
-      {project.body.map((p) => <p class="case__body">{p}</p>)}
+      <p class="case__body">{project.body}</p>
       <dl class="case__facts">
         {
           project.facts.map(([key, value]) => (
@@ -96,11 +96,4 @@ const phone = { widths: [240, 480], sizes: "(min-width: 58rem) 230px, 40vw" };
     }
   </div>
 
-  {
-    project.hood && (
-      <p class="case__hood">
-        <span class="label">{project.hood.label}</span> {project.hood.text}
-      </p>
-    )
-  }
 </article>

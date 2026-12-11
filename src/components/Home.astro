@@ -45,7 +45,6 @@ const year = new Date().getFullYear();
         {t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}
       </h1>
       <p class="hero__lede">{t.hero.lede}</p>
-      <p class="hero__aside">{t.hero.aside}</p>
       <p class="hero__cta">
         <a class="btn btn--solid" href="#now">{t.hero.ctaWork} <span aria-hidden="true">↓</span></a>
         <a class="btn" href="#contact">{t.hero.ctaContact}</a>
@@ -68,7 +67,6 @@ const year = new Date().getFullYear();
     <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.factory.label}</p>
     <div class="sec__body">
       <h2 id="factory-title" class="sec__title">{t.factory.title}</h2>
-      <p class="sec__intro">{t.factory.intro}</p>
       <ol class="principles">
         {
           t.factory.items.map((item) => (
@@ -97,16 +95,7 @@ const year = new Date().getFullYear();
                 <p class="job__role">{job.role}</p>
                 <p class="job__place">{job.place}</p>
               </div>
-              <div class="job__what">
-                <p>{job.text}</p>
-                {job.stack.length > 0 && (
-                  <ul class="tags">
-                    {job.stack.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+              {job.text && <p class="job__what">{job.text}</p>}
             </li>
           ))
         }
@@ -142,7 +131,6 @@ const year = new Date().getFullYear();
                   <div>
                     <p class="edu__title">{item.title}</p>
                     <p class="edu__place">{item.place}</p>
-                    {item.note && <p class="edu__note">{item.note}</p>}
                   </div>
                 </li>
               ))
@@ -184,9 +172,5 @@ const year = new Date().getFullYear();
 </main>
 
 <footer class="foot">
-  <p>{t.footer.privacy}</p>
-  <p class="foot__end">
-    <span>© {year} Javier Peralta Muñoz</span>
-    <span>{t.footer.built}</span>
-  </p>
+  <p>© {year} Javier Peralta Muñoz</p>
 </footer>
