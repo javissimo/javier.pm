@@ -154,7 +154,7 @@ export const copy: Record<Lang, Copy> = {
             "inklan app: a map of the events around Barcelona",
             "inklan app: the group chat of a plan",
           ],
-          body: "A social app for events, plans and communities. I designed and built all of it myself.",
+          body: "A social app for events, plans and communities. A personal project, from concept to launch.",
           summary: "A social app for events, plans and communities, designed and built by Javier on his own.",
           facts: [
             ["Platforms", "iOS, Android, web portal"],
@@ -331,7 +331,7 @@ export const copy: Record<Lang, Copy> = {
             "App de inklan: un mapa de los eventos cerca de Barcelona",
             "App de inklan: el chat de grupo de un plan",
           ],
-          body: "Una app social de eventos, planes y comunidades. La he diseñado y programado yo solo.",
+          body: "Una app social de eventos, planes y comunidades. Proyecto personal desde su concepción hasta el lanzamiento.",
           summary: "Una app social de eventos, planes y comunidades, diseñada y programada por Javier en solitario.",
           facts: [
             ["Plataformas", "iOS, Android, portal web"],
