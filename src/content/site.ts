@@ -239,9 +239,9 @@ export const copy: Record<Lang, Copy> = {
         label: "Toolbox",
         items: [
           ["Agents", "Claude, Pi, MCP, OpenSpec"],
-          ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
+          ["Backend", ".NET, SQL, RabbitMQ"],
           ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
-          ["Platform", "Azure, Kubernetes, Terraform, GitOps"],
+          ["Platform", "Azure, Scaleway, Kubernetes, Terraform, GitOps, Argo CD"],
         ],
       },
       education: {
@@ -416,9 +416,9 @@ export const copy: Record<Lang, Copy> = {
         label: "Herramientas",
         items: [
           ["Agentes", "Claude, Pi, MCP, OpenSpec"],
-          ["Backend", "C#, .NET, PostgreSQL, RabbitMQ"],
+          ["Backend", ".NET, SQL, RabbitMQ"],
           ["Frontend", "TypeScript, Angular, Nx, Capacitor"],
-          ["Plataforma", "Azure, Kubernetes, Terraform, GitOps"],
+          ["Plataforma", "Azure, Scaleway, Kubernetes, Terraform, GitOps, Argo CD"],
         ],
       },
       education: {
