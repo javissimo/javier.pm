@@ -1,7 +1,8 @@
 # javier.pm
 
-My portfolio: one page, in English (`/`) and Spanish (`/es/`). Astro, no client framework, no cookies. The only
-third-party request is PostHog's cookieless analytics on the EU cloud (`src/components/PostHog.astro`).
+My portfolio: one page, in English (`/`) and Spanish (`/es/`). Astro, no client framework, no cookies. Third-party
+requests: PostHog's cookieless analytics on the EU cloud (`src/components/PostHog.astro`), and Cal.com's booking
+pop-up, loaded only when a visitor points at or focuses the call button (`src/components/CallButton.astro`).
 
 ```sh
 pnpm install
@@ -15,38 +16,26 @@ pnpm run build     # static output in dist/
 | --- | --- |
 | Every word on the page, both languages | `src/content/site.ts` |
 | Page structure | `src/components/Home.astro` |
-| The agent factory figure in the hero (diagram and simulation) | `src/components/Factory.astro` |
 | The two product showcases (markup) and their screens, logos | `src/components/Showcase.astro`, `src/assets/showcase/` |
 | Colours, type and layout | `src/styles/global.css` |
-| Head, metadata and the theme switch | `src/layouts/Base.astro` |
+| Head and metadata | `src/layouts/Base.astro` |
 | Search and AI crawlers: `robots.txt`, `sitemap.xml`, `llms.txt` (built from the content) | `src/pages/*.ts` |
 | Structured data (WebSite, ProfilePage, Person) and meta tags | `src/layouts/Base.astro` |
-| The portrait in Contact, a 1-bit dither | `src/assets/portrait/hello.png`, made by `scripts/portrait/make.sh` from a photo kept out of the repository |
+| The portrait in the hero, a 1-bit dither | `src/assets/portrait/hello.png`, made by `scripts/portrait/make.sh` from a photo kept out of the repository |
+| The booking button and its Cal.com pop-up | `src/components/CallButton.astro` |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
-
-## The figure
-
-The hero is a small simulation of an agent factory: a spec is planned, built by agents, verified by tests, reviewed
-by a person and shipped. The diagram is static SVG; the script moves the work items through it. Each station has a
-service time, the tests reject a share of the builds (which go back to the agents, in red), and both queues have a
-work-in-progress limit, so the line stops pulling specs when one is full. The slider sets how many agents build.
-There is one reviewer, so past three or so agents the work piles up in front of the review: the point of the
-figure. The constants are at the top of the script. With `prefers-reduced-motion` the figure is a still image of the
-line after it has run for a while, redrawn when the slider moves.
 
 ## The showcases
 
 inklan and Minibar360 are each shown in their own design: the product's colours, typefaces, logo, headline and
 real screens, inside this site's frame. The values are set as custom properties on `.case--inklan` and
-`.case--minibar360` in `global.css` and stay the same in light and dark. The screens are copies of files from the
+`.case--minibar360` in `global.css`. The screens are copies of files from the
 products' repositories (inklan's website screens; Minibar360's reception console and installer app), resized at
 build time by Astro. Logos, screens and headlines belong to their products.
 
-## Theme
+## Colours
 
-Every colour is a `light-dark()` pair in `:root`, so the theme is the `color-scheme` property alone. The page
-follows the system until the switch is used; the choice is then kept in `localStorage` under `theme`, the only
-thing the site stores.
+One light palette, set as custom properties in `:root`. The site itself stores nothing in the browser.
 
 ## Fonts
 

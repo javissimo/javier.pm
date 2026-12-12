@@ -58,16 +58,15 @@
   src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2");
 }
 
-/* Paper by day, scope by night. Every colour is a light-dark() pair, so the theme is one property. */
+/* Paper and ink: one light palette. */
 :root {
-  color-scheme: light dark;
-  --paper: light-dark(#f3eee3, #101412);
-  --paper-2: light-dark(#eae3d3, #181d1a);
-  --ink: light-dark(#1c1b18, #ece6d8);
-  --ink-2: light-dark(#5a554c, #a39d8f);
-  --rule: light-dark(#1c1b182b, #ece6d82b);
-  --grid: light-dark(#1c1b1812, #ece6d810);
-  --signal: light-dark(#c2361a, #ff7d5c);
+  color-scheme: light;
+  --paper: #f3eee3;
+  --paper-2: #eae3d3;
+  --ink: #1c1b18;
+  --ink-2: #5a554c;
+  --rule: #1c1b182b;
+  --signal: #c2361a;
 
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -75,12 +74,6 @@
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --max: 78rem;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 
 *,
@@ -223,8 +216,7 @@ main {
   align-items: center;
   gap: 0.4rem;
 }
-.top__lang,
-.top__theme {
+.top__lang {
   display: grid;
   place-items: center;
   min-width: 2.5rem;
@@ -237,8 +229,7 @@ main {
   letter-spacing: 0.06em;
   cursor: pointer;
 }
-.top__lang:hover,
-.top__theme:hover {
+.top__lang:hover {
   border-color: var(--ink);
 }
 @media (max-width: 52rem) {
@@ -340,159 +331,6 @@ h1 em {
   color: var(--paper);
 }
 
-/* Fig. 1: the agent factory */
-.fab {
-  width: 100%;
-  max-width: 36rem;
-  justify-self: center;
-}
-@media (min-width: 62rem) {
-  .fab {
-    justify-self: end;
-  }
-}
-.fab__plot {
-  border: 1px solid var(--ink);
-  /* Graph paper. */
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.25rem 1.25rem;
-  background-position: -1px -1px;
-}
-.fab svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.fab__band {
-  fill: color-mix(in srgb, var(--paper-2) 70%, transparent);
-  stroke: var(--ink);
-  stroke-width: 1;
-}
-.fab__station rect {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 1;
-}
-.fab__station.is-busy rect {
-  stroke-width: 2.5;
-}
-.fab__station[data-station="review"] rect {
-  stroke: var(--signal);
-}
-.fab__name {
-  fill: var(--ink);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-.fab__sub {
-  fill: var(--ink-2);
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.04em;
-}
-.fab__sub--rework {
-  fill: var(--signal);
-}
-.fab__wires path {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
-}
-.fab__wires .fab__rework {
-  stroke: var(--signal);
-  stroke-dasharray: 4 3;
-}
-.fab__head {
-  fill: var(--ink);
-}
-.fab__head--rework {
-  fill: var(--signal);
-}
-.fab__slot {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
-  stroke-dasharray: 2 3;
-  opacity: 0.3;
-}
-.fab__slot.is-on {
-  fill: var(--paper);
-  stroke-dasharray: none;
-  opacity: 1;
-}
-.fab__slot.is-busy {
-  stroke-width: 2.5;
-}
-.fab__token {
-  fill: var(--ink);
-}
-.fab__token.is-rework {
-  fill: var(--signal);
-}
-.fab__controls {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-top: 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-}
-.fab__controls label {
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.fab__controls input {
-  flex: 1 1 8rem;
-  min-width: 6rem;
-  margin: 0;
-  accent-color: var(--signal);
-}
-.fab__controls output {
-  min-width: 1.2em;
-  font-size: 1rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-.fab__stats {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.7rem;
-  padding-top: 0.7rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-}
-.fab__stats dt {
-  color: var(--ink-2);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.fab__stats dd {
-  font-size: 1.15rem;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-.fab.is-jammed .fab__waiting dd {
-  color: var(--signal);
-}
-.fab figcaption {
-  margin-top: 0.8rem;
-  color: var(--ink-2);
-  font-size: 0.85rem;
-  line-height: 1.5;
-}
-.fig {
-  margin-right: 0.4em;
-  color: var(--ink);
-}
-
 /* Sections: a mono tag in the margin, the content beside it. */
 .sec {
   display: grid;
@@ -513,7 +351,7 @@ h1 em {
 .sec__tag {
   color: var(--ink-2);
 }
-/* The mark before each section name is a work item from the hero figure. */
+/* The mark before each section name. */
 .sec__token {
   display: inline-block;
   width: 0.55em;
@@ -559,7 +397,7 @@ h1 em {
   text-transform: uppercase;
 }
 
-/* The stage takes the product's colours whatever this page's theme is. */
+/* The stage takes the product's colours, not this page's. */
 .case__stage {
   --c-bg: #fff;
   --c-text: #111;
@@ -948,24 +786,14 @@ h1 em {
   display: grid;
   gap: 0 clamp(2rem, 5vw, 4rem);
 }
-@media (min-width: 52rem) {
-  .contact {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-    align-items: center;
-  }
-  .contact .portrait {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    margin-top: 0;
-  }
-}
-/* A 1-bit dither of a photo. The dots are black on white, multiplied onto the frame, which is paper by day and a
-   cream panel by night, so the picture stays a positive in both themes. */
+/* A 1-bit dither of a photo, in the hero: black dots on white, multiplied onto the paper. */
 .portrait {
-  width: min(21rem, 100%);
-  margin-top: 2.5rem;
-  border: 1px solid var(--ink);
-  background: light-dark(var(--paper), #ece6d8);
+  /* At most twice the image's 280 pixels: at full size every dot is a whole number of screen pixels. */
+  width: min(35rem, 100%);
+  justify-self: center;
+  /* The page's own colour: the frame has no visible edge. */
+  border: 1px solid var(--paper);
+  background: var(--paper);
 }
 .portrait img {
   display: block;
@@ -974,32 +802,22 @@ h1 em {
   image-rendering: pixelated;
   mix-blend-mode: multiply;
 }
-.contact__title {
-  container-type: inline-size;
-  font-family: var(--serif);
-  font-weight: 380;
+@media (min-width: 62rem) {
+  .portrait {
+    justify-self: end;
+  }
 }
-.contact__title > span {
-  display: block;
+.contact__title {
+  font-family: var(--serif);
   font-size: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
+  font-weight: 380;
   line-height: 0.92;
   letter-spacing: -0.04em;
-}
-/* "Say hello." wraps when its column is narrow; "¿Hablamos?" is one word and cannot, so it is also sized to its
-   column (24cqi fits its width) to stay clear of the portrait. Retune if the Spanish title changes. */
-.contact__title > span:lang(es) {
-  font-size: clamp(3.4rem, min(1.5rem + 8vw, 24cqi), 8.5rem);
 }
 .contact__body {
   max-width: 30rem;
   margin-top: 1.6rem;
   font-size: 1.15em;
-}
-/* The Cal.com booking pop-up (CallButton.astro). Its script makes the iframe inherit this page's colour scheme; by
-   night that differs from the booking page's own, and the browser then paints the iframe white around the calendar.
-   Matching the booking page's scheme keeps the iframe transparent in both themes. */
-cal-modal-box iframe.cal-embed {
-  color-scheme: light !important;
 }
 /* On a phone the pop-up takes the whole screen (the box's rules are in CallButton.astro). Cal.com sets the iframe's
    height inline, hence !important. */
@@ -1045,7 +863,6 @@ cal-modal-box iframe.cal-embed {
 @media print {
   .top__nav,
   .top__tools,
-  .fab__controls,
   .hero__cta {
     display: none;
   }

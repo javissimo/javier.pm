@@ -14,11 +14,6 @@ export const links = {
   call: "https://cal.com/javier-peralta/30min",
 };
 
-interface Station {
-  name: string;
-  sub: string;
-}
-
 export interface Project {
   id: "inklan" | "minibar360";
   name: string;
@@ -53,7 +48,6 @@ interface Copy {
   freelance: string;
   nav: { now: string; experience: string; background: string; contact: string };
   skip: string;
-  themeToggle: string;
   otherLang: { label: string; name: string; href: string };
   hero: {
     overline: string[];
@@ -64,16 +58,6 @@ interface Copy {
     lede: string;
     ctaWork: string;
     ctaContact: string;
-  };
-  figure: {
-    alt: string;
-    stations: Record<"spec" | "plan" | "build" | "verify" | "review" | "ship", Station>;
-    rework: string;
-    agents: string;
-    shipped: string;
-    reworked: string;
-    waiting: string;
-    caption: string;
   };
   now: { label: string; title: string; projects: Project[] };
   experience: { label: string; title: string; jobs: Job[] };
@@ -111,7 +95,6 @@ export const copy: Record<Lang, Copy> = {
       "He takes on freelance projects where the architecture or the AI agents are the hard part. Project enquiries: hello@javier.pm, or book a call at https://cal.com/javier-peralta/30min.",
     nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
-    themeToggle: "Switch between light and dark",
     otherLang: { label: "ES", name: "ES: versión en español", href: "/es/" },
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
@@ -120,23 +103,6 @@ export const copy: Record<Lang, Copy> = {
       lede: "Hi! I’m Javier. I’ve spent more than ten years in software; I love thinking about the architecture of systems and designing the agents that implement them.",
       ctaWork: "What I’m building",
       ctaContact: "Say hello",
-    },
-    figure: {
-      alt: "Diagram of an agent factory: a spec is planned, built by agents, verified by tests, reviewed by a person and shipped. Work that fails verification goes back to the agents.",
-      stations: {
-        spec: { name: "Spec", sub: "proposal" },
-        plan: { name: "Plan", sub: "design" },
-        build: { name: "Build", sub: "agents" },
-        verify: { name: "Verify", sub: "tests" },
-        review: { name: "Review", sub: "a person" },
-        ship: { name: "Ship", sub: "production" },
-      },
-      rework: "rework",
-      agents: "Agents",
-      shipped: "Shipped",
-      reworked: "Reworked",
-      waiting: "Waiting on review",
-      caption: "A simulated agent factory. Add agents and watch where the work piles up.",
     },
     now: {
       label: "Now",
@@ -288,7 +254,6 @@ export const copy: Record<Lang, Copy> = {
       "Está disponible para proyectos freelance en los que lo complicado sea la arquitectura o los agentes de IA. Contacto: hola@javier.pm, o reserva una llamada en https://cal.com/javier-peralta/30min.",
     nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
-    themeToggle: "Cambiar entre claro y oscuro",
     otherLang: { label: "EN", name: "EN: English version", href: "/" },
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
@@ -297,23 +262,6 @@ export const copy: Record<Lang, Copy> = {
       lede: "¡Hola! Soy Javier. Llevo más de diez años en el mundo del software; me encanta pensar en la arquitectura de los sistemas y diseñar los agentes que los implementan.",
       ctaWork: "En qué estoy trabajando",
       ctaContact: "¿Hablamos?",
-    },
-    figure: {
-      alt: "Diagrama de una fábrica de agentes: una especificación se planifica, la construyen agentes, la verifican pruebas, la revisa una persona y se entrega. Lo que no pasa la verificación vuelve a los agentes.",
-      stations: {
-        spec: { name: "Spec", sub: "propuesta" },
-        plan: { name: "Plan", sub: "diseño" },
-        build: { name: "Construir", sub: "agentes" },
-        verify: { name: "Verificar", sub: "pruebas" },
-        review: { name: "Revisar", sub: "una persona" },
-        ship: { name: "Entregar", sub: "producción" },
-      },
-      rework: "rehacer",
-      agents: "Agentes",
-      shipped: "Entregado",
-      reworked: "Devuelto",
-      waiting: "Esperando revisión",
-      caption: "Simulación de una fábrica de agentes. Añade agentes y mira dónde se acumula el trabajo.",
     },
     now: {
       label: "Ahora",

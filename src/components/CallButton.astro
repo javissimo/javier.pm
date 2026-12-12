@@ -55,10 +55,6 @@ const { href, label } = Astro.props;
     return w.Cal;
   };
 
-  // The site's theme at the moment of the click: the remembered choice, else the system's.
-  const theme = () =>
-    document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-call]")) {
     link.addEventListener("pointerenter", () => cal(), { once: true });
     link.addEventListener("focus", () => cal(), { once: true });
@@ -66,14 +62,11 @@ const { href, label } = Astro.props;
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const Cal = cal();
-      // The --signal pair from global.css, as Cal.com's brand colour.
-      Cal("ui", {
-        theme: theme(),
-        cssVarsPerTheme: { light: { "cal-brand": "#c2361a" }, dark: { "cal-brand": "#ff7d5c" } },
-      });
+      // Light, like the site, with its --signal colour as Cal.com's brand colour.
+      Cal("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#c2361a" } } });
       Cal("modal", {
         calLink: new URL(link.href).pathname.slice(1),
-        config: { layout: "month_view", theme: theme() },
+        config: { layout: "month_view", theme: "light" },
       });
     });
   }

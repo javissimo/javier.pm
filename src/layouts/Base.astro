@@ -116,9 +116,8 @@ const graph = {
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={sansUrl} as="font" type="font/woff2" crossorigin />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3eee3" />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Javier Peralta Muñoz" />
     <meta property="og:title" content={title} />
@@ -139,32 +138,9 @@ const graph = {
     <link rel="sitemap" href={url("/sitemap.xml")} />
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     <PostHog />
-    <script is:inline>
-      // Apply a remembered theme before the first paint. Without one, the page follows the system.
-      try {
-        var saved = localStorage.getItem("theme");
-        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>
     <slot />
-    <script>
-      const root = document.documentElement;
-      const dark = window.matchMedia("(prefers-color-scheme: dark)");
-      const announce = () => document.dispatchEvent(new CustomEvent("themechange"));
-
-      document.querySelector<HTMLButtonElement>("[data-theme-toggle]")?.addEventListener("click", () => {
-        const current = root.dataset.theme ?? (dark.matches ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem("theme", next);
-        } catch {}
-        announce();
-      });
-      dark.addEventListener("change", announce);
-    </script>
   </body>
 </html>
