@@ -145,7 +145,7 @@ const year = new Date().getFullYear();
   <section class="sec sec--contact" id="contact" aria-labelledby="contact-title">
     <p class="sec__tag"><span class="sec__token" aria-hidden="true" /> {t.contact.label}</p>
     <div class="sec__body contact">
-      <h2 id="contact-title" class="contact__title">{t.contact.title[0]}<em>{t.contact.title[1]}</em></h2>
+      <h2 id="contact-title" class="contact__title"><span>{t.contact.title[0]}<em>{t.contact.title[1]}</em></span></h2>
       <p class="contact__body">{t.contact.body}</p>
       <p class="hero__cta">
         <a class="btn btn--solid" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>

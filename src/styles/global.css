@@ -975,11 +975,20 @@ h1 em {
   mix-blend-mode: multiply;
 }
 .contact__title {
+  container-type: inline-size;
   font-family: var(--serif);
-  font-size: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
   font-weight: 380;
+}
+.contact__title > span {
+  display: block;
+  font-size: clamp(3.4rem, 1.5rem + 8vw, 8.5rem);
   line-height: 0.92;
   letter-spacing: -0.04em;
+}
+/* "Say hello." wraps when its column is narrow; "¿Hablamos?" is one word and cannot, so it is also sized to its
+   column (24cqi fits its width) to stay clear of the portrait. Retune if the Spanish title changes. */
+.contact__title > span:lang(es) {
+  font-size: clamp(3.4rem, min(1.5rem + 8vw, 24cqi), 8.5rem);
 }
 .contact__body {
   max-width: 30rem;

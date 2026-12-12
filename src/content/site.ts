@@ -101,10 +101,10 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Software engineer, AI agents and architecture",
       description:
-        "Javier Peralta Muñoz is a software engineer who designs enterprise software and the AI agent factories that build it. Founder of inklan; takes on freelance projects.",
+        "Javier Peralta Muñoz is a software engineer. He designs the architecture of software systems and the AI agents that build them. Founder of inklan; available for freelance projects.",
     },
     about:
-      "Javier Peralta Muñoz is a software engineer with more than ten years of experience in enterprise software architecture on .NET, Microsoft Azure and Angular. He designs agent factories: production lines where written specs go in, AI agents plan and build, and automated tests and a person decide what ships. He is the founder of inklan and the lead software engineer of Minibar360.",
+      "Javier Peralta Muñoz is a software engineer with more than ten years of experience in software architecture. He now sets up agent factories, where AI agents write the code from a written spec and automated tests and a person review it before it reaches production. He is the founder of inklan and the lead software engineer of Minibar360.",
     freelance:
       "He takes on freelance projects where the architecture or the AI agents are the hard part. Project enquiries: hello@javier.pm.",
     nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
@@ -114,8 +114,8 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
       status: "Taking on freelance projects",
-      headline: ["Architecture for the ", "agent", " era."],
-      lede: "I’m Javier. I design enterprise software and the agent factories that build it.",
+      headline: ["I build software with AI ", "agents", "."],
+      lede: "Hi! I’m Javier. I’ve spent more than ten years in software; I love thinking about the architecture of systems and designing the agents that build them.",
       ctaWork: "What I’m building",
       ctaContact: "Say hello",
     },
@@ -134,7 +134,7 @@ export const copy: Record<Lang, Copy> = {
       shipped: "Shipped",
       reworked: "Reworked",
       waiting: "Waiting on review",
-      caption: "An agent factory, simulated. Add agents and watch where the work piles up.",
+      caption: "A simulated agent factory. Add agents and watch where the work piles up.",
     },
     now: {
       label: "Now",
@@ -152,10 +152,9 @@ export const copy: Record<Lang, Copy> = {
             "inklan app: a map of the events around Barcelona",
             "inklan app: the group chat of a plan",
           ],
-          body: "A social app for events, plans and communities. Designed and built end to end, on my own.",
-          summary: "A social app for events, plans and communities, designed and built end to end by Javier alone.",
+          body: "A social app for events, plans and communities. I designed and built all of it myself.",
+          summary: "A social app for events, plans and communities, designed and built by Javier on his own.",
           facts: [
-            ["Team", "1 person"],
             ["Platforms", "iOS, Android, web portal"],
             ["Launch", "8 countries, 7 languages"],
           ],
@@ -172,9 +171,9 @@ export const copy: Record<Lang, Copy> = {
             "Minibar360 reception console: the rooms with minibar charges still to collect",
             "Minibar360 installer app: the door sensors of each room, by floor",
           ],
-          body: "Hotel guests pay for the minibar from their phone. From an empty repository to production in about two months.",
+          body: "Hotel guests pay for the minibar from their phone. It went live about two months after the first commit.",
           summary:
-            "A platform where hotel guests pay for the minibar from their phone, taken from an empty repository to production in about two months.",
+            "A platform where hotel guests pay for the minibar from their phone. It went live about two months after the first commit.",
           facts: [
             ["Stack", ".NET 11 microservices, Angular"],
             ["Payments", "Stripe"],
@@ -233,7 +232,7 @@ export const copy: Record<Lang, Copy> = {
     },
     background: {
       label: "Background",
-      title: "Tools and training.",
+      title: "What I use and where I studied.",
       toolbox: {
         label: "Toolbox",
         items: [
@@ -267,7 +266,7 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contact",
       title: ["Say ", "hello."],
-      body: "I take on freelance projects where the architecture or the agents are the hard part.",
+      body: "If the hard part of your project is the architecture or the agents, I’d like to hear about it.",
       linkedin: "LinkedIn",
       github: "GitHub",
       email: "hello@javier.pm",
@@ -279,23 +278,23 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Ingeniero de software, agentes de IA y arquitectura",
       description:
-        "Javier Peralta Muñoz es un ingeniero de software que diseña software empresarial y las fábricas de agentes de IA que lo construyen. Fundador de inklan; acepta proyectos como freelance.",
+        "Javier Peralta Muñoz es ingeniero de software. Diseña la arquitectura de sistemas de software y los agentes de IA que los construyen. Fundador de inklan; disponible para proyectos freelance.",
     },
     about:
-      "Javier Peralta Muñoz es un ingeniero de software con más de diez años de experiencia en arquitectura de software empresarial sobre .NET, Microsoft Azure y Angular. Diseña fábricas de agentes: líneas de producción en las que entran especificaciones escritas, los agentes de IA planifican y construyen, y las pruebas automáticas y una persona deciden qué se entrega. Es el fundador de inklan y el ingeniero de software principal de Minibar360.",
+      "Javier Peralta Muñoz es ingeniero de software, con más de diez años de experiencia en arquitectura de software. Ahora monta fábricas de agentes, en las que los agentes de IA escriben el código a partir de una especificación y las pruebas automáticas y una persona lo revisan antes de que llegue a producción. Es el fundador de inklan y lead software engineer de Minibar360.",
     freelance:
-      "Acepta proyectos como freelance en los que la arquitectura o los agentes de IA son la parte difícil. Consultas sobre proyectos: hola@javier.pm.",
+      "Está disponible para proyectos freelance en los que lo complicado sea la arquitectura o los agentes de IA. Contacto: hola@javier.pm.",
     nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
     otherLang: { label: "EN", name: "EN: English version", href: "/" },
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
-      status: "Acepto proyectos como freelance",
-      headline: ["Arquitectura para la era de los ", "agentes", "."],
-      lede: "Soy Javier. Diseño software empresarial y las fábricas de agentes que lo construyen.",
+      status: "Disponible para proyectos freelance",
+      headline: ["Construyo software con ", "agentes", " de IA."],
+      lede: "¡Hola! Soy Javier. Llevo más de diez años en el mundo del software; me encanta pensar en la arquitectura de los sistemas y diseñar los agentes que los construyen.",
       ctaWork: "En qué estoy trabajando",
-      ctaContact: "Di hola",
+      ctaContact: "¿Hablamos?",
     },
     figure: {
       alt: "Diagrama de una fábrica de agentes: una especificación se planifica, la construyen agentes, la verifican pruebas, la revisa una persona y se entrega. Lo que no pasa la verificación vuelve a los agentes.",
@@ -310,9 +309,9 @@ export const copy: Record<Lang, Copy> = {
       rework: "rehacer",
       agents: "Agentes",
       shipped: "Entregado",
-      reworked: "Rehecho",
+      reworked: "Devuelto",
       waiting: "Esperando revisión",
-      caption: "Una fábrica de agentes, simulada. Añade agentes y mira dónde se acumula el trabajo.",
+      caption: "Simulación de una fábrica de agentes. Añade agentes y mira dónde se acumula el trabajo.",
     },
     now: {
       label: "Ahora",
@@ -330,10 +329,9 @@ export const copy: Record<Lang, Copy> = {
             "App de inklan: un mapa de los eventos cerca de Barcelona",
             "App de inklan: el chat de grupo de un plan",
           ],
-          body: "Una app social de eventos, planes y comunidades. Diseñada y construida de punta a punta, por mi cuenta.",
-          summary: "Una app social de eventos, planes y comunidades, diseñada y construida de punta a punta por Javier en solitario.",
+          body: "Una app social de eventos, planes y comunidades. La he diseñado y programado yo solo.",
+          summary: "Una app social de eventos, planes y comunidades, diseñada y programada por Javier en solitario.",
           facts: [
-            ["Equipo", "1 persona"],
             ["Plataformas", "iOS, Android, portal web"],
             ["Lanzamiento", "8 países, 7 idiomas"],
           ],
@@ -342,7 +340,7 @@ export const copy: Record<Lang, Copy> = {
         {
           id: "minibar360",
           name: "Minibar360",
-          kicker: "Ingeniero de software principal",
+          kicker: "Lead software engineer",
           since: "2026 –",
           eyebrow: "Externalización integral del minibar",
           tagline: ["Externalización integral", "del minibar para hoteles."],
@@ -350,9 +348,9 @@ export const copy: Record<Lang, Copy> = {
             "Consola de recepción de Minibar360: las habitaciones con cargos de minibar pendientes de cobro",
             "App de instalación de Minibar360: los sensores de puerta de cada habitación, por planta",
           ],
-          body: "Los huéspedes pagan el minibar desde el móvil. De un repositorio vacío a producción en unos dos meses.",
+          body: "Los huéspedes pagan el minibar desde el móvil. Lo pusimos en producción en unos dos meses, empezando de cero.",
           summary:
-            "Una plataforma con la que los huéspedes de un hotel pagan el minibar desde el móvil, llevada de un repositorio vacío a producción en unos dos meses.",
+            "Una plataforma con la que los huéspedes de un hotel pagan el minibar desde el móvil. Se puso en producción en unos dos meses, empezando de cero.",
           facts: [
             ["Stack", "Microservicios en .NET 11, Angular"],
             ["Pagos", "Stripe"],
@@ -364,7 +362,7 @@ export const copy: Record<Lang, Copy> = {
     },
     experience: {
       label: "Experiencia",
-      title: "Más de diez años construyendo software.",
+      title: "Más de diez años desarrollando software.",
       jobs: [
         {
           years: "2026 –",
@@ -411,7 +409,7 @@ export const copy: Record<Lang, Copy> = {
     },
     background: {
       label: "Formación",
-      title: "Herramientas y formación.",
+      title: "Con qué trabajo y dónde estudié.",
       toolbox: {
         label: "Herramientas",
         items: [
@@ -440,12 +438,12 @@ export const copy: Record<Lang, Copy> = {
           ["Portugués", "Intermedio"],
         ],
       },
-      offline: { label: "Fuera de horas", text: "Yoga, guitarra, cocina, viajes." },
+      offline: { label: "En mi tiempo libre", text: "Yoga, guitarra, cocina, viajes." },
     },
     contact: {
       label: "Contacto",
-      title: ["Di ", "hola."],
-      body: "Acepto proyectos como freelance en los que la arquitectura o los agentes son la parte difícil.",
+      title: ["", "¿Hablamos?"],
+      body: "Si en tu proyecto lo complicado es la arquitectura o los agentes, cuéntamelo.",
       linkedin: "LinkedIn",
       github: "GitHub",
       email: "hola@javier.pm",
