@@ -268,7 +268,7 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contact",
       title: ["Say ", "hello."],
-      body: "If you want to build something whose code is the last thing you worry about, because it just works, scales and is secure, you can count on me.",
+      body: "If you want to build something whose code is the last thing you worry about — because it just works, scales and is secure — you can count on me.",
       call: "Book a call",
       linkedin: "LinkedIn",
       email: "hello@javier.pm",
@@ -445,7 +445,7 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contacto",
       title: ["", "¿Hablamos?"],
-      body: "Si quieres crear algo cuyo código sea lo que menos te preocupe, porque simplemente funciona, es escalable y seguro, cuenta conmigo.",
+      body: "Si quieres crear algo cuyo código sea lo que menos te preocupe —porque simplemente funciona, es escalable y seguro—, cuenta conmigo.",
       call: "Reservar una llamada",
       linkedin: "LinkedIn",
       email: "hola@javier.pm",
