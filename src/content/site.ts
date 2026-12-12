@@ -101,7 +101,7 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Software engineer, AI agents and architecture",
       description:
-        "Javier Peralta Muñoz is a software engineer. He designs the architecture of software systems and the AI agents that build them. Founder of inklan; available for freelance projects.",
+        "Javier Peralta Muñoz is a software engineer. He designs the architecture of software systems and the AI agents that implement them. Founder of inklan; available for freelance projects.",
     },
     about:
       "Javier Peralta Muñoz is a software engineer with more than ten years of experience in software architecture. He now sets up agent factories, where AI agents write the code from a written spec and automated tests and a person review it before it reaches production. He is the founder of inklan and the lead software engineer of Minibar360.",
@@ -115,7 +115,7 @@ export const copy: Record<Lang, Copy> = {
       overline: ["Software engineer", "Agents and architecture"],
       status: "Taking on freelance projects",
       headline: ["I build software with AI ", "agents", "."],
-      lede: "Hi! I’m Javier. I’ve spent more than ten years in software; I love thinking about the architecture of systems and designing the agents that build them.",
+      lede: "Hi! I’m Javier. I’ve spent more than ten years in software; I love thinking about the architecture of systems and designing the agents that implement them.",
       ctaWork: "What I’m building",
       ctaContact: "Say hello",
     },
@@ -266,7 +266,7 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contact",
       title: ["Say ", "hello."],
-      body: "If the hard part of your project is the architecture or the agents, I’d like to hear about it.",
+      body: "If you want to build something whose code is the last thing you worry about, because it just works, scales and is secure, you can count on me.",
       linkedin: "LinkedIn",
       github: "GitHub",
       email: "hello@javier.pm",
@@ -278,7 +278,7 @@ export const copy: Record<Lang, Copy> = {
     meta: {
       title: "Javier Peralta Muñoz — Ingeniero de software, agentes de IA y arquitectura",
       description:
-        "Javier Peralta Muñoz es ingeniero de software. Diseña la arquitectura de sistemas de software y los agentes de IA que los construyen. Fundador de inklan; disponible para proyectos freelance.",
+        "Javier Peralta Muñoz es ingeniero de software. Diseña la arquitectura de sistemas de software y los agentes de IA que los implementan. Fundador de inklan; disponible para proyectos freelance.",
     },
     about:
       "Javier Peralta Muñoz es ingeniero de software, con más de diez años de experiencia en arquitectura de software. Ahora monta fábricas de agentes, en las que los agentes de IA escriben el código a partir de una especificación y las pruebas automáticas y una persona lo revisan antes de que llegue a producción. Es el fundador de inklan y lead software engineer de Minibar360.",
@@ -292,7 +292,7 @@ export const copy: Record<Lang, Copy> = {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
       status: "Disponible para proyectos freelance",
       headline: ["Construyo software con ", "agentes", " de IA."],
-      lede: "¡Hola! Soy Javier. Llevo más de diez años en el mundo del software; me encanta pensar en la arquitectura de los sistemas y diseñar los agentes que los construyen.",
+      lede: "¡Hola! Soy Javier. Llevo más de diez años en el mundo del software; me encanta pensar en la arquitectura de los sistemas y diseñar los agentes que los implementan.",
       ctaWork: "En qué estoy trabajando",
       ctaContact: "¿Hablamos?",
     },
@@ -443,7 +443,7 @@ export const copy: Record<Lang, Copy> = {
     contact: {
       label: "Contacto",
       title: ["", "¿Hablamos?"],
-      body: "Si en tu proyecto lo complicado es la arquitectura o los agentes, cuéntamelo.",
+      body: "Si quieres crear algo cuyo código sea lo que menos te preocupe, porque simplemente funciona, es escalable y seguro, cuenta conmigo.",
       linkedin: "LinkedIn",
       github: "GitHub",
       email: "hola@javier.pm",
