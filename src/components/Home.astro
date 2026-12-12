@@ -151,7 +151,7 @@ const year = new Date().getFullYear();
       <p class="hero__cta">
         <a class="btn btn--solid" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
         <CallButton href={links.call} label={t.contact.call} />
-        <a class="btn" href={links.linkedin} rel="me noopener">{t.contact.linkedin} <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={links.linkedin} target="_blank" rel="me noopener">{t.contact.linkedin} <span aria-hidden="true">↗</span></a>
       </p>
       <figure class="portrait">
         <img src={portrait} alt={t.contact.portrait} width="280" height="280" loading="lazy" decoding="async" />

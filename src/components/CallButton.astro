@@ -1,7 +1,7 @@
 ---
 // A link to the booking page that opens it in a Cal.com pop-up on this page. Cal.com's script loads only when a
 // visitor points at or focuses the link, so the page stays as light as before. Without JavaScript, or with a
-// modifier key held, it is an ordinary link to cal.com.
+// modifier key held, it opens cal.com in a new tab.
 interface Props {
   href: string;
   label: string;
@@ -10,7 +10,7 @@ interface Props {
 const { href, label } = Astro.props;
 ---
 
-<a class="btn" href={href} data-call>{label}</a>
+<a class="btn" href={href} target="_blank" rel="noopener" data-call>{label}</a>
 
 <script>
   type Cal = ((...args: unknown[]) => void) & { q: unknown[][]; ns: Record<string, unknown>; loaded: boolean };
