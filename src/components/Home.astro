@@ -1,4 +1,5 @@
 ---
+import CallButton from "./CallButton.astro";
 import Factory from "./Factory.astro";
 import Showcase from "./Showcase.astro";
 // The portrait is a 1-bit dither, one image pixel per dot: it is used as it is, never resampled.
@@ -149,8 +150,8 @@ const year = new Date().getFullYear();
       <p class="contact__body">{t.contact.body}</p>
       <p class="hero__cta">
         <a class="btn btn--solid" href={`mailto:${t.contact.email}`}>{t.contact.email}</a>
+        <CallButton href={links.call} label={t.contact.call} />
         <a class="btn" href={links.linkedin} rel="me noopener">{t.contact.linkedin} <span aria-hidden="true">↗</span></a>
-        <a class="btn" href={links.github} rel="me noopener">{t.contact.github} <span aria-hidden="true">↗</span></a>
       </p>
       <figure class="portrait">
         <img src={portrait} alt={t.contact.portrait} width="280" height="280" loading="lazy" decoding="async" />

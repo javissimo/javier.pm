@@ -1,0 +1,80 @@
+---
+// A link to the booking page that opens it in a Cal.com pop-up on this page. Cal.com's script loads only when a
+// visitor points at or focuses the link, so the page stays as light as before. Without JavaScript, or with a
+// modifier key held, it is an ordinary link to cal.com.
+interface Props {
+  href: string;
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<a class="btn" href={href} data-call>{label}</a>
+
+<script>
+  type Cal = ((...args: unknown[]) => void) & { q: unknown[][]; ns: Record<string, unknown>; loaded: boolean };
+  const w = window as unknown as { Cal?: Cal };
+
+  // Cal.com's pop-up is a centred box on every screen. On a phone it takes the whole screen instead, with the close
+  // button kept above the booking page. The box lives in a shadow DOM that page CSS cannot reach, so the rules are
+  // adopted by each pop-up; an adopted sheet survives Cal.com re-rendering it. The iframe's own rules are in global.css.
+  const phone = new CSSStyleSheet();
+  phone.replaceSync(`
+    @media (max-width: 47.99rem) {
+      .modal-box { top: 0; left: 0; width: 100%; height: 100dvh; margin: 0; transform: none; overflow: hidden; }
+      .header { position: fixed; top: 0.6rem; right: 0.6rem; z-index: 1; float: none; }
+      .close {
+        left: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+        border: 0; border-radius: 50%; background: rgb(5 5 5 / 0.6); color: #fff; font-size: 1.75rem; line-height: 1;
+      }
+    }
+  `);
+  const adopt = () => {
+    for (const box of document.querySelectorAll("cal-modal-box")) {
+      const root = box.shadowRoot;
+      if (root && !root.adoptedStyleSheets.includes(phone)) root.adoptedStyleSheets = [...root.adoptedStyleSheets, phone];
+    }
+  };
+
+  // Cal.com's loader: calls queue on a stub until embed.js arrives and replays them.
+  const cal = (): Cal => {
+    if (!w.Cal) {
+      new MutationObserver(adopt).observe(document.body, { childList: true });
+      const stub = ((...args: unknown[]) => void stub.q.push(args)) as Cal;
+      stub.q = [];
+      stub.ns = {};
+      stub.loaded = true;
+      w.Cal = stub;
+      const script = document.createElement("script");
+      script.src = "https://app.cal.com/embed/embed.js";
+      script.async = true;
+      document.head.append(script);
+      stub("init", { origin: "https://cal.com" });
+    }
+    return w.Cal;
+  };
+
+  // The site's theme at the moment of the click: the remembered choice, else the system's.
+  const theme = () =>
+    document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-call]")) {
+    link.addEventListener("pointerenter", () => cal(), { once: true });
+    link.addEventListener("focus", () => cal(), { once: true });
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const Cal = cal();
+      // The --signal pair from global.css, as Cal.com's brand colour.
+      Cal("ui", {
+        theme: theme(),
+        cssVarsPerTheme: { light: { "cal-brand": "#c2361a" }, dark: { "cal-brand": "#ff7d5c" } },
+      });
+      Cal("modal", {
+        calLink: new URL(link.href).pathname.slice(1),
+        config: { layout: "month_view", theme: theme() },
+      });
+    });
+  }
+</script>

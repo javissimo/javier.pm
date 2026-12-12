@@ -995,6 +995,21 @@ h1 em {
   margin-top: 1.6rem;
   font-size: 1.15em;
 }
+/* The Cal.com booking pop-up (CallButton.astro). Its script makes the iframe inherit this page's colour scheme; by
+   night that differs from the booking page's own, and the browser then paints the iframe white around the calendar.
+   Matching the booking page's scheme keeps the iframe transparent in both themes. */
+cal-modal-box iframe.cal-embed {
+  color-scheme: light !important;
+}
+/* On a phone the pop-up takes the whole screen (the box's rules are in CallButton.astro). Cal.com sets the iframe's
+   height inline, hence !important. */
+@media (max-width: 47.99rem) {
+  cal-modal-box iframe.cal-embed {
+    height: 100dvh !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+  }
+}
 
 /* Footer */
 .foot {

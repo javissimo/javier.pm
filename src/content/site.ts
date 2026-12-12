@@ -8,9 +8,10 @@ export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, "")
 
 export const links = {
   linkedin: "https://www.linkedin.com/in/javierpm",
-  github: "https://github.com/javissimo",
   inklan: "https://inklan.com",
   minibar360: "https://minibar360.com",
+  // The event the contact section books: a 30-minute call.
+  call: "https://cal.com/javier-peralta/30min",
 };
 
 interface Station {
@@ -88,8 +89,9 @@ interface Copy {
     label: string;
     title: [string, string];
     body: string;
+    // Opens the booking page in a pop-up on this page.
+    call: string;
     linkedin: string;
-    github: string;
     // The address differs by language: hello@ and hola@ both reach the same inbox.
     email: string;
     portrait: string;
@@ -106,7 +108,7 @@ export const copy: Record<Lang, Copy> = {
     about:
       "Javier Peralta Muñoz is a software engineer with more than ten years of experience in software architecture. He now sets up agent factories, where AI agents write the code from a written spec and automated tests and a person review it before it reaches production. He is the founder of inklan and the lead software engineer of Minibar360.",
     freelance:
-      "He takes on freelance projects where the architecture or the AI agents are the hard part. Project enquiries: hello@javier.pm.",
+      "He takes on freelance projects where the architecture or the AI agents are the hard part. Project enquiries: hello@javier.pm, or book a call at https://cal.com/javier-peralta/30min.",
     nav: { now: "Now", experience: "Experience", background: "Background", contact: "Contact" },
     skip: "Skip to content",
     themeToggle: "Switch between light and dark",
@@ -267,8 +269,8 @@ export const copy: Record<Lang, Copy> = {
       label: "Contact",
       title: ["Say ", "hello."],
       body: "If you want to build something whose code is the last thing you worry about, because it just works, scales and is secure, you can count on me.",
+      call: "Book a call",
       linkedin: "LinkedIn",
-      github: "GitHub",
       email: "hello@javier.pm",
       portrait: "Javier smiling on a mountain trail, giving a thumbs-up",
     },
@@ -283,7 +285,7 @@ export const copy: Record<Lang, Copy> = {
     about:
       "Javier Peralta Muñoz es ingeniero de software, con más de diez años de experiencia en arquitectura de software. Ahora monta fábricas de agentes, en las que los agentes de IA escriben el código a partir de una especificación y las pruebas automáticas y una persona lo revisan antes de que llegue a producción. Es el fundador de inklan y lead software engineer de Minibar360.",
     freelance:
-      "Está disponible para proyectos freelance en los que lo complicado sea la arquitectura o los agentes de IA. Contacto: hola@javier.pm.",
+      "Está disponible para proyectos freelance en los que lo complicado sea la arquitectura o los agentes de IA. Contacto: hola@javier.pm, o reserva una llamada en https://cal.com/javier-peralta/30min.",
     nav: { now: "Ahora", experience: "Experiencia", background: "Formación", contact: "Contacto" },
     skip: "Saltar al contenido",
     themeToggle: "Cambiar entre claro y oscuro",
@@ -444,8 +446,8 @@ export const copy: Record<Lang, Copy> = {
       label: "Contacto",
       title: ["", "¿Hablamos?"],
       body: "Si quieres crear algo cuyo código sea lo que menos te preocupe, porque simplemente funciona, es escalable y seguro, cuenta conmigo.",
+      call: "Reservar una llamada",
       linkedin: "LinkedIn",
-      github: "GitHub",
       email: "hola@javier.pm",
       portrait: "Javier sonriendo en un sendero de montaña, con el pulgar hacia arriba",
     },

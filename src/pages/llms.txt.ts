@@ -45,7 +45,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     `- Email, for project enquiries: ${t.contact.email}`,
     `- [LinkedIn](${links.linkedin})`,
-    `- [GitHub](${links.github})`,
+    `- [Book a call](${links.call})`,
     "",
     "## Pages",
     "",
