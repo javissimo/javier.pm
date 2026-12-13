@@ -293,10 +293,15 @@ h1 em {
 }
 /* The headline's changing words (Home.astro), letter by letter: each rises out of a blur into place, then rises
    and blurs away. --i is the letter's position, so the letters follow one another. */
+.swap-wrap,
 .swap,
 .swap__word {
   display: inline-block;
   white-space: nowrap;
+}
+.swap-dot {
+  display: inline-block;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .swap__char {
   display: inline-block;

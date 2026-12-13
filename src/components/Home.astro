@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
         <a href="#contact"><span class="sec__token" aria-hidden="true" />{t.hero.status}</a>
       </p>
       <h1>
-        {t.hero.headline.before}<em><span class="swap" data-words={JSON.stringify(t.hero.headline.words)}>{t.hero.headline.words[0]}</span></em>{t.hero.headline.after}
+        {t.hero.headline.before}<span class="swap-wrap"><em><span class="swap" data-words={JSON.stringify(t.hero.headline.words)}>{t.hero.headline.words[0]}</span></em><span class="swap-dot">{t.hero.headline.after}</span></span>
       </h1>
       <p class="hero__lede">{t.hero.lede}</p>
       <p class="hero__cta">
@@ -160,6 +160,8 @@ const year = new Date().getFullYear();
 
   if (swap && words.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const heading = swap.closest("h1")!;
+    const box = swap.closest<HTMLElement>(".swap-wrap")!;
+    const dot = box.querySelector<HTMLElement>(".swap-dot")!;
     heading.setAttribute("aria-label", heading.textContent!.replace(/\s+/g, " ").trim());
     let current = 0;
 
@@ -178,17 +180,17 @@ const year = new Date().getFullYear();
       return shown;
     };
 
-    // Give the word the width of the widest one, so the heading always breaks into the same lines, and hold the
-    // heading's height, so the text below never moves. Nothing follows the word, so the spare width does not show.
+    // Give the word and its dot the width of the widest word, so the heading always breaks into the same lines, and
+    // hold the heading's height, so the text below never moves. Nothing follows the dot: the spare width does not show.
     const reserve = () => {
-      swap.style.minWidth = "";
+      box.style.minWidth = "";
       heading.style.minHeight = "";
       let widest = 0;
       for (const word of words) {
         render(word);
-        widest = Math.max(widest, swap.getBoundingClientRect().width);
+        widest = Math.max(widest, box.getBoundingClientRect().width);
       }
-      swap.style.minWidth = `${Math.ceil(widest)}px`;
+      box.style.minWidth = `${Math.ceil(widest)}px`;
       let tallest = 0;
       for (const word of words) {
         render(word);
@@ -201,16 +203,22 @@ const year = new Date().getFullYear();
     document.fonts.ready.then(reserve);
     addEventListener("resize", reserve);
 
-    // The old word's letters rise and blur away; then the new word's letters rise into place. Times match global.css.
+    // The old word's letters rise and blur away; then the new word's letters rise into place, and the dot slides to
+    // its new place after them. Times match global.css.
     const show = (word: string) => {
       const old = swap.querySelector<HTMLElement>(".swap__word");
       old?.classList.add("is-leaving");
       const leaving = old ? 320 + old.childElementCount * 18 : 0;
       setTimeout(() => {
+        const from = dot.getBoundingClientRect().left;
         const fresh = render(word);
         fresh.classList.add("is-entering");
+        dot.style.transition = "none";
+        dot.style.transform = `translateX(${from - dot.getBoundingClientRect().left}px)`;
         void fresh.offsetWidth;
         fresh.classList.remove("is-entering");
+        dot.style.transition = "";
+        dot.style.transform = "";
       }, leaving);
     };
 

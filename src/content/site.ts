@@ -100,7 +100,7 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Software engineer", "Agents and architecture"],
       status: "Taking on freelance projects",
-      headline: { before: "I build software with ", words: ["AI agents", "care", "taste"], after: "" },
+      headline: { before: "I build software with ", words: ["AI agents", "care", "taste"], after: "." },
       lede: "Hi! I’m Javier. I’ve spent more than ten years in software; I love thinking about the architecture of systems and designing the agents that implement them.",
       ctaWork: "What I’m building",
       ctaContact: "Say hello",
@@ -259,7 +259,7 @@ export const copy: Record<Lang, Copy> = {
     hero: {
       overline: ["Ingeniero de software", "Agentes y arquitectura"],
       status: "Disponible para proyectos freelance",
-      headline: { before: "Construyo software con ", words: ["agentes", "mimo", "criterio"], after: "" },
+      headline: { before: "Construyo software con ", words: ["agentes", "mimo", "criterio"], after: "." },
       lede: "¡Hola! Soy Javier. Llevo más de diez años en el mundo del software; me encanta pensar en la arquitectura de los sistemas y diseñar los agentes que los implementan.",
       ctaWork: "En qué estoy trabajando",
       ctaContact: "¿Hablamos?",
