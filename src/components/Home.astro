@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
         <a href="#contact"><span class="sec__token" aria-hidden="true" />{t.hero.status}</a>
       </p>
       <h1>
-        {t.hero.headline[0]}<em>{t.hero.headline[1]}</em>{t.hero.headline[2]}
+        {t.hero.headline.before}<em><span class="swap" data-words={JSON.stringify(t.hero.headline.words)}>{t.hero.headline.words[0]}</span></em>{t.hero.headline.after}
       </h1>
       <p class="hero__lede">{t.hero.lede}</p>
       <p class="hero__cta">
@@ -151,6 +151,78 @@ const year = new Date().getFullYear();
     </div>
   </section>
 </main>
+
+<script>
+  // The headline's words in italic take turns, in random order, never the same twice in a row. Each word is split
+  // into letters that leave and arrive one after another. Screen readers get the heading as the HTML has it, once.
+  const swap = document.querySelector<HTMLElement>(".swap");
+  const words: string[] = JSON.parse(swap?.dataset.words ?? "[]");
+
+  if (swap && words.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const heading = swap.closest("h1")!;
+    heading.setAttribute("aria-label", heading.textContent!.replace(/\s+/g, " ").trim());
+    let current = 0;
+
+    const render = (word: string) => {
+      const shown = document.createElement("span");
+      shown.className = "swap__word";
+      shown.setAttribute("aria-hidden", "true");
+      [...word].forEach((char, i) => {
+        const letter = document.createElement("span");
+        letter.className = "swap__char";
+        letter.style.setProperty("--i", String(i));
+        letter.textContent = char === " " ? "\u00a0" : char;
+        shown.append(letter);
+      });
+      swap.replaceChildren(shown);
+      return shown;
+    };
+
+    // Give the word the width of the widest one, so the heading always breaks into the same lines, and hold the
+    // heading's height, so the text below never moves. Nothing follows the word, so the spare width does not show.
+    const reserve = () => {
+      swap.style.minWidth = "";
+      heading.style.minHeight = "";
+      let widest = 0;
+      for (const word of words) {
+        render(word);
+        widest = Math.max(widest, swap.getBoundingClientRect().width);
+      }
+      swap.style.minWidth = `${Math.ceil(widest)}px`;
+      let tallest = 0;
+      for (const word of words) {
+        render(word);
+        tallest = Math.max(tallest, heading.offsetHeight);
+      }
+      heading.style.minHeight = `${tallest}px`;
+      render(words[current]);
+    };
+    reserve();
+    document.fonts.ready.then(reserve);
+    addEventListener("resize", reserve);
+
+    // The old word's letters rise and blur away; then the new word's letters rise into place. Times match global.css.
+    const show = (word: string) => {
+      const old = swap.querySelector<HTMLElement>(".swap__word");
+      old?.classList.add("is-leaving");
+      const leaving = old ? 320 + old.childElementCount * 18 : 0;
+      setTimeout(() => {
+        const fresh = render(word);
+        fresh.classList.add("is-entering");
+        void fresh.offsetWidth;
+        fresh.classList.remove("is-entering");
+      }, leaving);
+    };
+
+    setInterval(() => {
+      if (document.hidden) return;
+      let next = current;
+      while (next === current) next = Math.floor(Math.random() * words.length);
+      current = next;
+      show(words[current]);
+    }, 3600);
+  }
+</script>
 
 <footer class="foot">
   <p>© {year} Javier Peralta Muñoz</p>
