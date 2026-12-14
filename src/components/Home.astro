@@ -224,11 +224,9 @@ const year = new Date().getFullYear();
 
     setInterval(() => {
       if (document.hidden) return;
-      let next = current;
-      while (next === current) next = Math.floor(Math.random() * words.length);
-      current = next;
+      current = (current + 1) % words.length;
       show(words[current]);
-    }, 3600);
+    }, 3200);
   }
 </script>
 
