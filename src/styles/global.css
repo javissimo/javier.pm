@@ -291,13 +291,21 @@ h1 em {
   font-weight: 340;
   letter-spacing: -0.03em;
 }
-/* The headline's changing words (Home.astro), letter by letter: each rises out of a blur into place, then rises
-   and blurs away. --i is the letter's position, so the letters follow one another. */
+/* The headline's changing words (Home.astro), letter by letter. The old word crumbles on a canvas (.swap__dust); the
+   new one's letters come into focus one after another, --i being the letter's position. Without a canvas, the old
+   word's letters blur away the same way. */
 .swap-wrap,
 .swap,
 .swap__word {
   display: inline-block;
   white-space: nowrap;
+}
+.swap-wrap {
+  position: relative;
+}
+.swap__dust {
+  position: absolute;
+  pointer-events: none;
 }
 .swap-dot {
   display: inline-block;
@@ -306,23 +314,19 @@ h1 em {
 .swap__char {
   display: inline-block;
   transition:
-    opacity 0.5s ease,
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.5s ease;
-  transition-delay: calc(var(--i) * 30ms);
+    opacity 0.6s ease,
+    filter 0.6s ease;
+  transition-delay: calc(var(--i) * 35ms);
 }
 .swap__word.is-leaving .swap__char {
   opacity: 0;
-  transform: translateY(-0.3em);
   filter: blur(6px);
-  transition-duration: 0.32s;
-  transition-timing-function: ease-in;
-  transition-delay: calc(var(--i) * 18ms);
+  transition-duration: 0.3s;
+  transition-delay: calc(var(--i) * 15ms);
 }
 .swap__word.is-entering .swap__char {
   opacity: 0;
-  transform: translateY(0.45em);
-  filter: blur(10px);
+  filter: blur(8px);
   transition: none;
 }
 
