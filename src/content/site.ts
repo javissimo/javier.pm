@@ -168,7 +168,7 @@ export const copy: Record<Lang, Copy> = {
           company: "VavaCars",
           place: "Remote",
           role: "Lead development engineer",
-          text: "An online used-car dealer in Turkey that buys cars from private sellers and sells them on. As a senior engineer, I helped build web and mobile apps from scratch, a shared component library and the microservices behind them.",
+          text: "An online used-car dealer in Turkey. As a senior engineer, I helped build web and mobile apps from scratch, a shared component library and their microservices.",
         },
         {
           years: "2021 – 2022",
@@ -182,7 +182,7 @@ export const copy: Record<Lang, Copy> = {
           company: "Daimler Group Services Madrid",
           place: "Madrid",
           role: "Senior software engineer",
-          text: "The carmaker behind Mercedes-Benz, now Mercedes-Benz Group. I built web applications for eXtollo, the group’s cloud platform for big data and analytics.",
+          text: "Mercedes-Benz Group. I built web applications for eXtollo, the group’s cloud platform for big data and analytics. Remotely, alongside the team in Stuttgart.",
         },
         {
           years: "2017 – 2021",
@@ -328,7 +328,7 @@ export const copy: Record<Lang, Copy> = {
           company: "VavaCars",
           place: "En remoto",
           role: "Lead development engineer",
-          text: "Compraventa online de coches de segunda mano en Turquía: compra el coche al particular y lo revende. Como ingeniero sénior, participé en el desarrollo de apps web y móviles desde cero, una librería de componentes compartida y los microservicios que las sostienen.",
+          text: "Compraventa online de coches de segunda mano en Turquía. Como ingeniero sénior, participé en el desarrollo de apps web y móviles desde cero, una librería de componentes compartida y sus microservicios.",
         },
         {
           years: "2021 – 2022",
@@ -342,7 +342,7 @@ export const copy: Record<Lang, Copy> = {
           company: "Daimler Group Services Madrid",
           place: "Madrid",
           role: "Ingeniero de software sénior",
-          text: "El fabricante de Mercedes-Benz, hoy Mercedes-Benz Group. Desarrollé aplicaciones web para eXtollo, la plataforma de big data y analítica del grupo en la nube.",
+          text: "Mercedes-Benz Group. Desarrollé aplicaciones web para eXtollo, la plataforma de big data y analítica del grupo en la nube. En remoto junto al equipo de Stuttgart.",
         },
         {
           years: "2017 – 2021",
