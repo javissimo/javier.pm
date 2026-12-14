@@ -168,14 +168,14 @@ export const copy: Record<Lang, Copy> = {
           company: "VavaCars",
           place: "Remote",
           role: "Lead development engineer",
-          text: "An online used-car dealer in Turkey that buys cars from private sellers and sells them on. I went from senior engineer to leading development: web and mobile apps built from scratch, a shared component library and the microservices behind them.",
+          text: "An online used-car dealer in Turkey that buys cars from private sellers and sells them on. As a senior engineer, I helped build web and mobile apps from scratch, a shared component library and the microservices behind them.",
         },
         {
           years: "2021 – 2022",
           company: "atwork.",
           place: "Madrid, remote",
           role: "Full-stack developer",
-          text: "People analytics software that helps companies understand and improve how their teams work. I set up the CI/CD and the infrastructure, and took part in the product’s technical decisions, from the backend to the design system.",
+          text: "People analytics software that helps companies understand and improve how their teams work. I contributed to the CI/CD, the infrastructure and the product’s technical decisions, from the backend to the design system.",
         },
         {
           years: "2021",
@@ -328,14 +328,14 @@ export const copy: Record<Lang, Copy> = {
           company: "VavaCars",
           place: "En remoto",
           role: "Lead development engineer",
-          text: "Compraventa online de coches de segunda mano en Turquía: compra el coche al particular y lo revende. Pasé de ingeniero sénior a liderar el desarrollo: apps web y móviles desde cero, una librería de componentes compartida y los microservicios que las sostienen.",
+          text: "Compraventa online de coches de segunda mano en Turquía: compra el coche al particular y lo revende. Como ingeniero sénior, participé en el desarrollo de apps web y móviles desde cero, una librería de componentes compartida y los microservicios que las sostienen.",
         },
         {
           years: "2021 – 2022",
           company: "atwork.",
           place: "Madrid, en remoto",
           role: "Desarrollador full stack",
-          text: "Software de people analytics para que las empresas entiendan y mejoren cómo trabajan sus equipos. Monté el CI/CD y la infraestructura, y participé en las decisiones técnicas del producto, del backend al sistema de diseño.",
+          text: "Software de people analytics para que las empresas entiendan y mejoren cómo trabajan sus equipos. Colaboré en el CI/CD, la infraestructura y las decisiones técnicas del producto, del backend al sistema de diseño.",
         },
         {
           years: "2021",
