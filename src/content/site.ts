@@ -240,7 +240,7 @@ export const copy: Record<Lang, Copy> = {
       call: "Book a call",
       linkedin: "LinkedIn",
       email: "hello@javier.pm",
-      portrait: "Javier smiling on a mountain trail, giving a thumbs-up",
+      portrait: "Javier smiling, with snow-capped mountains behind him",
     },
   },
 
@@ -400,7 +400,7 @@ export const copy: Record<Lang, Copy> = {
       call: "Reservar una llamada",
       linkedin: "LinkedIn",
       email: "hola@javier.pm",
-      portrait: "Javier sonriendo en un sendero de montaña, con el pulgar hacia arriba",
+      portrait: "Javier sonriendo, con montañas nevadas detrás",
     },
   },
 };

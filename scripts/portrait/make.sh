@@ -25,4 +25,4 @@ render() {
   rm "$out.tmp"
 }
 
-render hello 0 1080 2760 2760 280 280 # face and thumbs-up, square
+render hello 0 480 1959 1959 280 280 # face and the mountains behind, square
