@@ -240,6 +240,7 @@ main {
 
 /* Hero */
 .hero {
+  position: relative;
   display: grid;
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
@@ -306,6 +307,11 @@ h1 em {
 .swap__dust {
   position: absolute;
   pointer-events: none;
+}
+/* While a mask sweeps over a word: room for what hangs out of its box, such as the tail of an italic g. */
+.swap__word.is-masked {
+  margin: -0.35em;
+  padding: 0.35em;
 }
 .swap-dot {
   display: inline-block;
@@ -839,6 +845,21 @@ h1 em {
   height: auto;
   image-rendering: pixelated;
   mix-blend-mode: multiply;
+}
+/* The portrait as loose grains (scripts/grains.ts): the canvas takes the image's place on screen. */
+.grains {
+  position: absolute;
+  pointer-events: none;
+}
+@media screen {
+  .portrait.is-live img {
+    opacity: 0;
+  }
+}
+@media print {
+  .grains {
+    display: none;
+  }
 }
 @media (min-width: 62rem) {
   .portrait {

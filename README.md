@@ -22,6 +22,7 @@ pnpm run build     # static output in dist/
 | Search and AI crawlers: `robots.txt`, `sitemap.xml`, `llms.txt` (built from the content) | `src/pages/*.ts` |
 | Structured data (WebSite, ProfilePage, Person) and meta tags | `src/layouts/Base.astro` |
 | The portrait in the hero, a 1-bit dither | `src/assets/portrait/hello.png`, made by `scripts/portrait/make.sh` from a photo kept out of the repository |
+| The portrait's loose dots and the grains it trades with the headline | `src/scripts/grains.ts`, and the script in `src/components/Home.astro` |
 | The booking button and its Cal.com pop-up | `src/components/CallButton.astro` |
 | Social preview image | `scripts/og.html`, rendered to `public/og.png` by `pnpm run og` (needs Google Chrome) |
 

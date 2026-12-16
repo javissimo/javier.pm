@@ -153,13 +153,22 @@ const year = new Date().getFullYear();
 </main>
 
 <script>
-  // The headline's words in italic take turns, in order. The old word crumbles into grains that drift away on the
-  // wind, left to right, and the new word comes into focus letter by letter. Screen readers get the heading as the
-  // HTML has it, once.
+  import { createField, type Field, type Grain } from "../scripts/grains";
+
+  // The portrait's dots move aside for the pointer. Without WebGL, or with reduced motion, it stays a plain image.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const picture = document.querySelector<HTMLImageElement>(".portrait img");
+  let field: Field | null = null;
+  if (picture && !still) createField(picture.closest<HTMLElement>(".hero")!, picture).then((made) => (field = made));
+
+  // The headline's words in italic take turns, in order. Beside the portrait, the two trade grains: the old word
+  // flies into the portrait and dots from the portrait make the new one. Elsewhere the old word crumbles into grains
+  // that drift away on the wind, left to right, and the new word comes into focus letter by letter. Screen readers
+  // get the heading as the HTML has it, once.
   const swap = document.querySelector<HTMLElement>(".swap");
   const words: string[] = JSON.parse(swap?.dataset.words ?? "[]");
 
-  if (swap && words.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (swap && words.length > 1 && !still) {
     const heading = swap.closest("h1")!;
     const box = swap.closest<HTMLElement>(".swap-wrap")!;
     const dot = box.querySelector<HTMLElement>(".swap-dot")!;
@@ -181,9 +190,63 @@ const year = new Date().getFullYear();
       return shown;
     };
 
+    // Draws a word on a canvas of its own, exactly as the page shows it, with room around it.
+    const inkOf = (word: HTMLElement, pad: { left: number; top: number; right: number; bottom: number }) => {
+      const style = getComputedStyle(word);
+      const area = word.getBoundingClientRect();
+      const scale = Math.min(devicePixelRatio || 1, 3);
+      const ink = document.createElement("canvas");
+      const pen = ink.getContext("2d");
+      if (!pen) return null;
+      const width = area.width + pad.left + pad.right;
+      const height = area.height + pad.top + pad.bottom;
+      ink.width = Math.ceil(width * scale);
+      ink.height = Math.ceil(height * scale);
+      // The letters sit on the word's baseline, which an empty box at the end of the word marks exactly.
+      const probe = document.createElement("span");
+      probe.style.cssText = "display:inline-block;width:0;height:0";
+      word.append(probe);
+      const baseline = probe.getBoundingClientRect().top - area.top + pad.top;
+      probe.remove();
+      pen.scale(scale, scale);
+      pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      pen.fillStyle = style.color;
+      for (const letter of word.children) {
+        pen.fillText(letter.textContent!, letter.getBoundingClientRect().left - area.left + pad.left, baseline);
+      }
+      return { ink, area, width, height, scale, pixels: pen.getImageData(0, 0, ink.width, ink.height).data };
+    };
+
+    // A word cut into grains, measured from the corner of its box; kept until the layout changes.
+    const cut = new Map<string, Grain[]>();
+    const grainSize = () => Math.max(1.25, parseFloat(getComputedStyle(swap).fontSize) / 50);
+    const grainsOf = (word: string) => {
+      const known = cut.get(word);
+      if (known) return known;
+      const shown = swap.firstElementChild!;
+      const origin = box.getBoundingClientRect();
+      const room = parseFloat(getComputedStyle(swap).fontSize) * 0.35;
+      const drawn = inkOf(render(word), { left: room, top: room, right: room, bottom: room });
+      swap.replaceChildren(shown);
+      if (!drawn) return [];
+      const { ink, area, scale, pixels } = drawn;
+      const step = grainSize() * scale;
+      const grains: Grain[] = [];
+      for (let y = step / 2; y < ink.height; y += step) {
+        for (let x = step / 2; x < ink.width; x += step) {
+          if (pixels[(Math.floor(y) * ink.width + Math.floor(x)) * 4 + 3] < 128) continue;
+          const left = x / scale - room;
+          grains.push({ x: area.left - origin.left + left, y: area.top - origin.top + y / scale - room, across: left / area.width });
+        }
+      }
+      cut.set(word, grains);
+      return grains;
+    };
+
     // Give the word and its dot the width of the widest word, so the heading always breaks into the same lines, and
     // hold the heading's height, so the text below never moves. Nothing follows the dot: the spare width does not show.
     const reserve = () => {
+      cut.clear();
       box.style.minWidth = "";
       heading.style.minHeight = "";
       let widest = 0;
@@ -209,28 +272,24 @@ const year = new Date().getFullYear();
     // last, each drifting up and to the right, faster as it goes, until it fades out.
     const SWEEP = 450; // ms from the first grain to leave to the last
     const crumble = (word: HTMLElement) => {
-      const style = getComputedStyle(word);
-      const size = parseFloat(style.fontSize);
-      const area = word.getBoundingClientRect();
+      const size = parseFloat(getComputedStyle(word).fontSize);
+      const space = word.getBoundingClientRect();
       const origin = box.getBoundingClientRect();
       // Room for the grains to drift, but never past the sides of the page, which would let it scroll sideways.
       const page = document.documentElement.clientWidth;
       const pad = {
-        left: Math.min(size * 0.3, Math.max(0, area.left)),
+        left: Math.min(size * 0.3, Math.max(0, space.left)),
         top: size * 1.6,
-        right: Math.min(size * 2.2, Math.max(0, page - area.right)),
+        right: Math.min(size * 2.2, Math.max(0, page - space.right)),
         bottom: size * 0.4,
       };
-      const width = area.width + pad.left + pad.right;
-      const height = area.height + pad.top + pad.bottom;
-      const scale = Math.min(devicePixelRatio || 1, 3);
-      const ink = document.createElement("canvas");
+      const drawn = inkOf(word, pad);
       const canvas = document.createElement("canvas");
-      const pen = ink.getContext("2d");
       const ctx = canvas.getContext("2d");
-      if (!pen || !ctx) return false;
-      ink.width = canvas.width = Math.ceil(width * scale);
-      ink.height = canvas.height = Math.ceil(height * scale);
+      if (!drawn || !ctx) return false;
+      const { ink, area, width, height, scale, pixels } = drawn;
+      canvas.width = ink.width;
+      canvas.height = ink.height;
       canvas.className = "swap__dust";
       canvas.setAttribute("aria-hidden", "true");
       Object.assign(canvas.style, {
@@ -240,22 +299,7 @@ const year = new Date().getFullYear();
         height: `${height}px`,
       });
 
-      // The letters sit on the word's baseline, which an empty box at the end of the word marks exactly.
-      const probe = document.createElement("span");
-      probe.style.cssText = "display:inline-block;width:0;height:0";
-      word.append(probe);
-      const baseline = probe.getBoundingClientRect().top - area.top + pad.top;
-      probe.remove();
-      pen.scale(scale, scale);
-      pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-      pen.fillStyle = style.color;
-      for (const letter of word.children) {
-        const x = letter.getBoundingClientRect().left - area.left + pad.left;
-        pen.fillText(letter.textContent!, x, baseline);
-      }
-
       // Everything from here on is in the canvas's own pixels.
-      const pixels = pen.getImageData(0, 0, ink.width, ink.height).data;
       const step = Math.max(2, Math.round((size / 36) * scale));
       const grains = [];
       for (let y = 0; y < ink.height; y += step) {
@@ -301,33 +345,73 @@ const year = new Date().getFullYear();
       return true;
     };
 
+    // Puts a new word in place, with the dot sliding from where it was to its new place after the word.
+    const place = (word: string, entering: string) => {
+      const from = dot.getBoundingClientRect().left;
+      const fresh = render(word);
+      fresh.classList.add(entering);
+      dot.style.transition = "none";
+      dot.style.transform = `translateX(${from - dot.getBoundingClientRect().left}px)`;
+      void fresh.offsetWidth;
+      dot.style.transition = "";
+      dot.style.transform = "";
+      return fresh;
+    };
+
+    // Beside the portrait, the words are made of its dots. A soft edge sweeps over the old word, left to right, as its
+    // grains leave, and over the new one as the grains land, so the letters themselves are always sharp.
+    const ARRIVE = 900; // ms until the first grain of the new word lands
+    const wipe = (word: HTMLElement, progress: number, shows: "before" | "after") => {
+      const edge = `${progress * 120 - 20}%, ${shows === "before" ? "#0000" : "#000"} ${progress * 120}%`;
+      word.style.maskImage = `linear-gradient(to right, ${shows === "before" ? "#000" : "#0000"} ${edge})`;
+    };
+    const trade = (old: HTMLElement, from: string, word: string) => {
+      if (!field || !picture || picture.getBoundingClientRect().left < box.getBoundingClientRect().right) return false;
+      const origin = box.getBoundingClientRect();
+      const onScreen = (grain: Grain) => ({ ...grain, x: grain.x + origin.left, y: grain.y + origin.top });
+      let fresh: HTMLElement | null = null;
+      old.classList.add("is-masked");
+      const begun = field.exchange({
+        leaving: grainsOf(from).map(onScreen),
+        arriving: grainsOf(word).map(onScreen),
+        size: grainSize(),
+        color: getComputedStyle(old).color,
+        departs: (grain) => grain.across * SWEEP + Math.random() * 90,
+        lands: (grain) => ARRIVE + grain.across * SWEEP + Math.random() * 90,
+        onFrame: (ms) => {
+          if (ms < SWEEP + 130) return wipe(old, ms / (SWEEP + 100), "after");
+          fresh ??= place(word, "is-masked");
+          wipe(fresh, Math.max(0, (ms - ARRIVE - 60) / (SWEEP + 100)), "before");
+        },
+        onEnd: () => {
+          fresh ??= place(word, "is-masked");
+          fresh.classList.remove("is-masked");
+          fresh.style.maskImage = "";
+        },
+      });
+      if (!begun) old.classList.remove("is-masked");
+      return begun;
+    };
+
     // The new word arrives once most of the old one has gone, its letters coming into focus one after another, and the
     // dot slides to its new place after them. Times match global.css.
-    const show = (word: string) => {
+    const show = (from: string, word: string) => {
       const old = swap.querySelector<HTMLElement>(".swap__word");
+      if (old && trade(old, from, word)) return;
       let wait = 0;
       if (old && crumble(old)) wait = SWEEP + 250;
       else if (old) {
         old.classList.add("is-leaving");
         wait = 360;
       }
-      setTimeout(() => {
-        const from = dot.getBoundingClientRect().left;
-        const fresh = render(word);
-        fresh.classList.add("is-entering");
-        dot.style.transition = "none";
-        dot.style.transform = `translateX(${from - dot.getBoundingClientRect().left}px)`;
-        void fresh.offsetWidth;
-        fresh.classList.remove("is-entering");
-        dot.style.transition = "";
-        dot.style.transform = "";
-      }, wait);
+      setTimeout(() => place(word, "is-entering").classList.remove("is-entering"), wait);
     };
 
     setInterval(() => {
       if (document.hidden) return;
+      const from = words[current];
       current = (current + 1) % words.length;
-      show(words[current]);
+      show(from, words[current]);
     }, 3200);
   }
 </script>
